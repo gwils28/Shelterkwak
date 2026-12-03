@@ -263,3 +263,9 @@ Voir `docs/conseil/2026-11-11-competences.md`.
   du foyer » (adresse du serveur lue sur l'appareil, avertissement si elle est locale ; sans serveur,
   passage par une sauvegarde) et « faire essayer à un autre foyer » (message d'invitation partagé ou
   copié, lien GitHub Pages). Ni adresse de serveur ni jeton dans le code : l'app est publique.
+
+## Panier du Garde-manger : oléagineux au lieu du chocolat (2026-12-03)
+- La ligne `chocolat` du panier type (palier commun) doublait la carte « Chocolat » du groupe
+  Réconfort, qui reste. Elle est remplacée par `oleagineux` (amandes, noisettes ou noix de cajou,
+  même part de 6 %). Un article ancien qui cite `chocolat` compte toujours ses calories dans la
+  réserve, mais ne remplit plus de ligne du panier. L'id `chocolat` ne se réutilise pas.

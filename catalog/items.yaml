@@ -181,7 +181,9 @@ items:
           - {id: fruits_secs, name: "Fruits secs", unit: "sachet de 250 g", amount_per_unit: 700, share: 8, keeps: "12 mois", keeps_months: 12, child: "Coupés ou trempés (risque d'étouffement)."}
           - {id: lait_uht, name: "Lait UHT entier", unit: "brique de 1 L", amount_per_unit: 650, share: 8, keeps: "3 à 6 mois", keeps_months: 3, note: "À renouveler souvent."}
           - {id: lyophilises, name: "Repas lyophilisés", unit: "sachet", amount_per_unit: 550, share: 7, keeps: "selon la date du sachet", note: "Vrai repas salé. Demande de l'eau (sortie du stock d'eau) ; à l'eau froide, 30 à 60 min.", child: "Souvent salés : à faire goûter avant une crise, ou pour les adultes."}
-          - {id: chocolat, name: "Chocolat noir", unit: "tablette de 100 g", amount_per_unit: 550, share: 6, keeps: "12 à 18 mois", keeps_months: 12, note: "Pour le moral."}
+          # Ligne `chocolat` remplacée le 3 décembre 2026 : doublon de la carte « Chocolat » (Réconfort).
+          # Son id reste dans d'anciens articles (calories toujours comptées) : il ne se réutilise pas.
+          - {id: oleagineux, name: "Amandes, noisettes ou noix de cajou nature", unit: "sachet de 200 g", amount_per_unit: 1200, share: 6, keeps: "9 à 12 mois", keeps_months: 9, note: "Protéines et bonnes graisses, à grignoter sans préparation. En cas d'allergie : graines de tournesol ou de courge.", child: "Jamais entières avant 5 ans (étouffement) : en poudre, dans une compote."}
           - {id: legumineuses, name: "Légumineuses en conserve", unit: "boîte de 400 g", amount_per_unit: 325, share: 6, keeps: "2 à 3 ans", keeps_months: 24, note: "Se mangent froides.", child: "Écrasées."}
           - {id: biscuits, name: "Biscuits secs", unit: "paquet de 200 g", amount_per_unit: 900, share: 5, keeps: "12 mois", keeps_months: 12, note: "Réconfort."}
           - {id: huile_olive, name: "Huile d'olive", unit: "bouteille de 25 cl", amount_per_unit: 2050, share: 5, keeps: "12 à 18 mois", keeps_months: 12}
