@@ -497,7 +497,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -527,7 +527,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -1636,6 +1636,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -2098,6 +2104,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -2188,7 +2200,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -2811,7 +2823,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -2841,7 +2853,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -3950,6 +3962,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -4412,6 +4430,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -4502,7 +4526,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -5355,7 +5379,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 25,
+      "required_total": 26,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -5385,7 +5409,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -6494,6 +6518,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -6956,6 +6986,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -7046,7 +7082,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -7752,7 +7788,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -7782,7 +7818,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -8891,6 +8927,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -9353,6 +9395,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -9443,7 +9491,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -10172,7 +10220,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -10202,7 +10250,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -11311,6 +11359,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -11773,6 +11827,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -11863,7 +11923,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -12540,7 +12600,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -12570,7 +12630,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -13679,6 +13739,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -14141,6 +14207,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -14231,7 +14303,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -14909,7 +14981,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 23,
+      "required_total": 24,
       "required_done": 0,
       "optional_total": 6,
       "optional_done": 0,
@@ -14939,7 +15011,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -16048,6 +16120,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -16510,6 +16588,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -16600,7 +16684,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -17529,7 +17613,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -17559,7 +17643,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -18668,6 +18752,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -19130,6 +19220,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -19220,7 +19316,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -20082,7 +20178,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -20112,7 +20208,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -21221,6 +21317,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -21683,6 +21785,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -21773,7 +21881,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -22463,7 +22571,7 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 0,
       "optional_total": 7,
       "optional_done": 0,
@@ -22493,7 +22601,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -23602,6 +23710,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -24064,6 +24178,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -24154,7 +24274,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -24330,7 +24450,7 @@
   }
  },
  {
-  "name": "preuves : tous les adultes, talents critiques en double, talent retiré",
+  "name": "preuves : tous les adultes, gestes de la première minute en double, talent retiré",
   "today": "2026-12-01",
   "ops": [
    {
@@ -24463,6 +24583,42 @@
    {
     "id": "op-010",
     "device": "phone",
+    "at": "2026-11-10T09:00:00.000Z",
+    "type": "talent.set",
+    "payload": {
+     "talent_id": "brico.coupures",
+     "acquired_on": null,
+     "note": "",
+     "holders": 2
+    }
+   },
+   {
+    "id": "op-011",
+    "device": "phone",
+    "at": "2026-11-10T10:00:00.000Z",
+    "type": "talent.set",
+    "payload": {
+     "talent_id": "soin.fumee",
+     "acquired_on": null,
+     "note": "",
+     "holders": 2
+    }
+   },
+   {
+    "id": "op-012",
+    "device": "phone",
+    "at": "2026-11-10T11:00:00.000Z",
+    "type": "talent.set",
+    "payload": {
+     "talent_id": "brico.rechaud",
+     "acquired_on": null,
+     "note": "",
+     "holders": 2
+    }
+   },
+   {
+    "id": "op-013",
+    "device": "phone",
     "at": "2026-11-11T08:00:00.000Z",
     "type": "household.set",
     "payload": {
@@ -24518,21 +24674,21 @@
       "n": 2,
       "state": "future",
       "required_total": 28,
-      "required_done": 0,
+      "required_done": 2,
       "optional_total": 0,
       "optional_done": 0,
       "cracked": false,
-      "progress": 0.0
+      "progress": 0.07142857142857142
      },
      {
       "n": 3,
       "state": "future",
       "required_total": 23,
-      "required_done": 1,
+      "required_done": 2,
       "optional_total": 0,
       "optional_done": 0,
       "cracked": false,
-      "progress": 0.043478260869565216
+      "progress": 0.08695652173913043
      },
      {
       "n": 4,
@@ -24547,12 +24703,12 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 24,
-      "required_done": 0,
+      "required_total": 25,
+      "required_done": 1,
       "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
-      "progress": 0.0
+      "progress": 0.04
      },
      {
       "n": 6,
@@ -24577,7 +24733,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
@@ -24588,11 +24744,11 @@
       "n": 9,
       "state": "future",
       "required_total": 14,
-      "required_done": 1,
+      "required_done": 0,
       "optional_total": 2,
       "optional_done": 0,
       "cracked": false,
-      "progress": 0.07142857142857142
+      "progress": 0.0
      }
     ],
     "axis_levels": {
@@ -24721,9 +24877,9 @@
       "expires_on": null
      },
      "eau.robinet_arret": {
-      "status": "todo",
-      "progress": 0.0,
-      "validated_at": null,
+      "status": "done",
+      "progress": 1.0,
+      "validated_at": "2026-11-10",
       "expires_on": null
      },
      "eau.pastilles": {
@@ -24799,10 +24955,10 @@
       "expires_on": null
      },
      "abri.coupures": {
-      "status": "todo",
-      "progress": 0.0,
-      "validated_at": null,
-      "expires_on": null
+      "status": "done",
+      "progress": 1.0,
+      "validated_at": "2026-11-10",
+      "expires_on": "2027-11-10"
      },
      "abri.plan_canicule": {
       "status": "todo",
@@ -25171,10 +25327,10 @@
       "expires_on": null
      },
      "competences.rechaud": {
-      "status": "todo",
-      "progress": 0.0,
-      "validated_at": null,
-      "expires_on": null
+      "status": "done",
+      "progress": 1.0,
+      "validated_at": "2026-11-10",
+      "expires_on": "2027-11-10"
      },
      "finances.especes": {
       "status": "todo",
@@ -25686,6 +25842,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "done",
+      "progress": 1.0,
+      "validated_at": "2026-11-10",
+      "expires_on": "2027-11-10"
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -26148,6 +26310,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -26238,11 +26406,11 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
-      "status": "done",
-      "progress": 1.0,
-      "validated_at": "2026-11-10",
-      "expires_on": "2027-11-10"
+     "competences.exercice_sans_referent": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
      },
      "finances.optionalite": {
       "status": "todo",
@@ -26516,10 +26684,28 @@
       "op_id": "op-009"
      },
      {
+      "at": "2026-11-10T09:00:00.000Z",
+      "type": "talent.set",
+      "message": "Talent acquis : Couper l'essentiel",
+      "op_id": "op-010"
+     },
+     {
+      "at": "2026-11-10T10:00:00.000Z",
+      "type": "talent.set",
+      "message": "Talent acquis : Sortir de la fumée",
+      "op_id": "op-011"
+     },
+     {
+      "at": "2026-11-10T11:00:00.000Z",
+      "type": "talent.set",
+      "message": "Talent acquis : Combustion en sécurité",
+      "op_id": "op-012"
+     },
+     {
       "at": "2026-11-11T08:00:00.000Z",
       "type": "household.set",
       "message": "Le foyer passe de 3 à 4 membre(s)",
-      "op_id": "op-010"
+      "op_id": "op-013"
      }
     ]
    }
@@ -27081,12 +27267,12 @@
      {
       "n": 5,
       "state": "future",
-      "required_total": 28,
+      "required_total": 29,
       "required_done": 1,
       "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
-      "progress": 0.03571428571428571
+      "progress": 0.034482758620689655
      },
      {
       "n": 6,
@@ -27111,7 +27297,7 @@
      {
       "n": 8,
       "state": "future",
-      "required_total": 14,
+      "required_total": 15,
       "required_done": 0,
       "optional_total": 3,
       "optional_done": 0,
@@ -28220,6 +28406,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.relais_gestes": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.epargne_3m": {
       "status": "todo",
       "progress": 0.0,
@@ -28682,6 +28874,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "competences.redondance": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "finances.actifs": {
       "status": "todo",
       "progress": 0.0,
@@ -28772,7 +28970,7 @@
       "validated_at": null,
       "expires_on": null
      },
-     "competences.redondance": {
+     "competences.exercice_sans_referent": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,

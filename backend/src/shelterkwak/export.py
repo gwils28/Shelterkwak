@@ -368,7 +368,7 @@ def engine_cases() -> list[dict[str, Any]]:
             ],
         },
         {
-            "name": "preuves : tous les adultes, talents critiques en double, talent retiré",
+            "name": "preuves : tous les adultes, gestes de la première minute en double, talent retiré",
             "today": "2026-12-01",
             "ops": [
                 op(
@@ -385,8 +385,12 @@ def engine_cases() -> list[dict[str, Any]]:
                 op(7, "2026-11-08T08:00:00.000Z", "talent.set", talent("soin.plantes", "2026-11-08")),
                 op(8, "2026-11-09T08:00:00.000Z", "talent.set", talent("soin.feu", "2026-11-09")),
                 op(9, "2026-11-10T08:00:00.000Z", "talent.set", talent("soin.feu", "2026-11-09", holders=2)),
+                # Gestes de la première minute à deux (relais_gestes) ; la redondance complète reste à faire.
+                op(10, "2026-11-10T09:00:00.000Z", "talent.set", talent("brico.coupures", None, holders=2)),
+                op(11, "2026-11-10T10:00:00.000Z", "talent.set", talent("soin.fumee", None, holders=2)),
+                op(12, "2026-11-10T11:00:00.000Z", "talent.set", talent("brico.rechaud", None, holders=2)),
                 op(
-                    10,
+                    13,
                     "2026-11-11T08:00:00.000Z",
                     "household.set",
                     household(

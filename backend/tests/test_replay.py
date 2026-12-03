@@ -188,32 +188,53 @@ def test_every_adult_objective_needs_as_many_holders_as_adults(catalog: Catalog)
     assert _status(catalog, state, "sante.adrenaline_formation").status == "todo"
 
 
-def test_redundancy_needs_two_holders_for_every_critical_talent(catalog: Catalog) -> None:
-    alerter = op(2, "2026-11-03T08:00:00.000Z", "talent.set", talent("soin.alerter", "2025-01-10", holders=2))
-    gqs = op(3, "2026-11-04T08:00:00.000Z", "talent.set", talent("soin.gqs", None))
-    state = replay.replay(catalog, ops(bare(), alerter))
-    s = _status(catalog, state, "competences.redondance")
-    assert (s.status, s.validated_at) == ("done", date(2026, 11, 3))  # datée du compteur, pas de l'acquisition
-    state = replay.replay(catalog, ops(bare(), alerter, gqs))
+FIRST_MINUTE = ["soin.alerter", "brico.coupures", "soin.feu", "soin.fumee", "brico.rechaud"]
+
+
+def _talents_twice(ids: list[str], start: int = 2) -> list[dict]:
+    """Un talent.set par talent, à deux personnes, un jour après l'autre à partir du 3 novembre."""
+    return [
+        op(start + i, f"2026-11-{3 + i:02d}T08:00:00.000Z", "talent.set", talent(tid, None, holders=2))
+        for i, tid in enumerate(ids)
+    ]
+
+
+def test_redundancy_is_not_proven_by_the_only_talent_acquired(catalog: Catalog) -> None:
+    # Le trou d'avant le 03/12 : « Alerter » seul, à deux, validait le palier 9.
+    state = replay.replay(catalog, ops(bare(), *_talents_twice(["soin.alerter"])))
+    assert _status(catalog, state, "competences.relais_gestes").status == "todo"
     assert _status(catalog, state, "competences.redondance").status == "todo"
-    gqs2 = op(4, "2026-11-05T08:00:00.000Z", "talent.set", talent("soin.gqs", None, holders=2))
-    state = replay.replay(catalog, ops(bare(), alerter, gqs, gqs2))
-    assert _status(catalog, state, "competences.redondance").validated_at == date(2026, 11, 5)
+
+
+def test_first_minute_gestures_need_their_five_talents_twice(catalog: Catalog) -> None:
+    twice = _talents_twice(FIRST_MINUTE)
+    state = replay.replay(catalog, ops(bare(), *twice))
+    s = _status(catalog, state, "competences.relais_gestes")
+    assert (s.status, s.validated_at) == ("done", date(2026, 11, 7))  # datée du dernier compteur fixé
+    assert _status(catalog, state, "competences.redondance").status == "todo"  # GQS, PSC1, climat, eau manquent
+    alone = op(9, "2026-11-12T08:00:00.000Z", "talent.set", talent("soin.feu", None, holders=1))
+    state = replay.replay(catalog, ops(bare(), *twice, alone))
+    assert _status(catalog, state, "competences.relais_gestes").status == "todo"
+
+
+def test_redundancy_needs_every_critical_talent_twice(catalog: Catalog) -> None:
+    critical = [t.id for t in catalog.talents if t.critical]
+    assert len(critical) == 9
+    state = replay.replay(catalog, ops(bare(), *_talents_twice(critical[:-1])))
+    assert _status(catalog, state, "competences.redondance").status == "todo"
+    state = replay.replay(catalog, ops(bare(), *_talents_twice(critical)))
+    s = _status(catalog, state, "competences.redondance")
+    assert (s.status, s.validated_at) == ("done", date(2026, 11, 11))
+    assert _status(catalog, state, "competences.relais_gestes").status == "done"
 
 
 def test_redundancy_ignores_critical_talents_of_another_context(catalog: Catalog) -> None:
-    # Talent critique réservé au rural, coché dans un foyer en appartement (journal venu d'un ancien lieu de vie).
-    rural = [t.model_copy(update={"contexts": ["rural"]}) if t.id == "brico.rechaud" else t for t in catalog.talents]
+    # Talent critique réservé au rural : un foyer en appartement n'a pas à le doubler.
+    rural = [t.model_copy(update={"contexts": ["rural"]}) if t.id == "pisteur.traiter" else t for t in catalog.talents]
     catalog = catalog.model_copy(update={"talents": rural})
-    outside = next(t for t in catalog.talents if t.id == "brico.rechaud")
-    state = replay.replay(
-        catalog,
-        ops(
-            bare(),
-            op(2, "2026-11-03T08:00:00.000Z", "talent.set", talent("soin.alerter", None, holders=2)),
-            op(3, "2026-11-04T08:00:00.000Z", "talent.set", talent(outside.id, None)),
-        ),
-    )
+    others = [t.id for t in catalog.talents if t.critical and t.id != "pisteur.traiter"]
+    state = replay.replay(catalog, ops(bare(), *_talents_twice(others)))
+    assert state.household and state.household["context"] != "rural"
     assert _status(catalog, state, "competences.redondance").status == "done"
 
 

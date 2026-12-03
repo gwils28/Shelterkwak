@@ -62,8 +62,8 @@ retour d'expérience et la radio). Le niveau est donc perdu dès qu'on cesse de 
 
 - 💧 7 jours sans eau du réseau ; 🥫 un mois sans courses ; 🔋 72 h disjoncteur coupé ;
   🧭 évacuation réelle chronométrée (moins de 15 min) ;
-- ⛑️ un secouriste avancé (PSE1 ou équivalent) à jour ; 🛠️ chaque compétence critique
-  maîtrisée par au moins deux personnes ;
+- ⛑️ un secouriste avancé (PSE1 ou équivalent) à jour ; 🛠️ exercice annuel sans le
+  référent (feu, coupure et blessé gérés sans la personne qui sait le mieux) ;
 - 🛡️ retour d'expérience écrit après chaque incident ou exercice, plan amélioré ;
 - 📻 réseau radio avec le groupe, testé ; 🤝 exercice de crise inopiné avec le groupe ;
 - 🏠 capacité d'accueillir un foyer sinistré un mois ; 📁 deux sources de revenus

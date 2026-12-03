@@ -45,7 +45,7 @@ export interface Objective {
   stock: { category: string; min_days: number } | null;
   custom: boolean;
   every_adult?: boolean; // « tous les adultes » : un talent ne le prouve que si holders ≥ nombre d'adultes
-  redundancy?: boolean; // prouvé quand chaque talent critique acquis est maîtrisé par deux personnes
+  redundancy?: boolean | string[]; // prouvé quand les talents critiques visés (tous, ou cette liste) sont acquis à deux personnes
 }
 export interface Option {
   value: string;

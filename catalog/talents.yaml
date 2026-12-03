@@ -16,7 +16,8 @@
 #   objectives : objectifs auxquels ce talent contribue : l'objectif garde sa propre validation.
 #   scope : personne (défaut : chacun l'apprend, le foyer déclare combien le maîtrisent) ou foyer
 #           (un bien commun : plan, contacts, réseau) ;
-#   critical : geste vital, à maîtriser par au moins deux personnes (competences.redondance) ;
+#   critical : geste vital, à maîtriser par au moins deux personnes (objectifs `redundancy` :
+#              competences.relais_gestes, competences.redondance) ;
 #   refresh_days : affiché « à entretenir » passé ce délai depuis l'acquisition, sans rien retirer ;
 #                  interdit si un objectif prouvé porte déjà sa revalidation ;
 #   retired : sorti de la grille (plus de case), reste lisible s'il est déjà coché.

@@ -513,7 +513,7 @@ function TalentSheet({
         {talent.critical && (
           <p className="hint" role="note">
             <strong>Geste vital.</strong> Il doit pouvoir être fait même si la personne qui le maîtrise est absente ou blessée : au moins deux
-            personnes du foyer devraient le savoir.
+            personnes du foyer devraient le savoir. Adulte seul : un proche formé, joignable en quelques minutes, compte.
           </p>
         )}
         <div className="talent-criteria">

@@ -102,8 +102,10 @@ class Objective(BaseModel):
     # « Tous les adultes » : un talent ne le prouve que si au moins autant de personnes du foyer le
     # maîtrisent (`holders` de talent.set) qu'il y a d'adultes. Voir docs/conseil/2026-11-11-competences.md.
     every_adult: bool = False
-    # Prouvé quand chaque talent critique acquis est maîtrisé par au moins deux personnes du foyer.
-    redundancy: bool = False
+    # Prouvé quand des talents critiques sont tous acquis et maîtrisés chacun par au moins deux personnes :
+    # `true` vise tous les talents critiques du lieu de vie, une liste ne vise que ces talents.
+    # Voir docs/conseil/2026-12-03.md.
+    redundancy: bool | list[str] = False
 
     @model_validator(mode="after")
     def _stock_consistency(self) -> Objective:
@@ -543,6 +545,12 @@ def _talent_errors(catalog: Catalog, objective_ids: set[str]) -> list[str]:
         errors.extend(_proof_errors(catalog, f"talent {t.id}", t.proves, t.objectives, owner_is_item=False))
     if any(o.redundancy for o in catalog.objectives) and not any(t.critical for t in catalog.talents):
         errors.append("compétences : un objectif `redundancy` sans aucun talent critique")
+    for o in catalog.objectives:
+        if isinstance(o.redundancy, list):
+            for tid in o.redundancy:
+                t = talents.get(tid)
+                if t is None or not t.critical:
+                    errors.append(f"objectif {o.id}: `redundancy` vise {tid}, qui n'est pas un talent critique")
     return errors
 
 
