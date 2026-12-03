@@ -267,23 +267,30 @@ def holders(tdata: dict[str, Any]) -> int:
 
 
 def _redundancy_proofs(catalog: Catalog, state: State) -> list[Proof]:
-    """Objectifs `redundancy` : chaque talent critique acquis (du lieu de vie) est maîtrisé par deux personnes.
+    """Objectifs `redundancy` : les talents critiques visés (du lieu de vie) sont tous acquis, à deux personnes.
 
-    Une preuve par talent critique, datée de sa dernière déclaration (celle qui a fixé le compteur) :
+    `redundancy: true` vise tous les talents critiques du lieu de vie, une liste ne vise que ces talents.
+    Un talent visé et pas encore acquis bloque la preuve : le foyer ne choisit pas ce qu'il double.
+    Une preuve par talent visé, datée de sa dernière déclaration (celle qui a fixé le compteur) :
     la plus récente l'emporte.
     """
-    targets = [o.id for o in catalog.objectives if o.redundancy]
     context = (state.household or {}).get("context")
-    critical = [
-        t for t in catalog.talents if t.critical and t.id in state.talents and (not context or context in t.contexts)
-    ]
-    if not targets or not critical or any(holders(state.talents[t.id]) < 2 for t in critical):
-        return []
-    return [
-        Proof(oid, "talent", t.id, None, date.fromisoformat(state.declared[f"talent:{t.id}"]))
-        for oid in targets
-        for t in critical
-    ]
+    out: list[Proof] = []
+    for obj in catalog.objectives:
+        if not obj.redundancy:
+            continue
+        wanted = obj.redundancy if isinstance(obj.redundancy, list) else None
+        targets = [
+            t
+            for t in catalog.talents
+            if t.critical and (wanted is None or t.id in wanted) and (not context or context in t.contexts)
+        ]
+        if not targets or any(t.id not in state.talents or holders(state.talents[t.id]) < 2 for t in targets):
+            continue
+        out.extend(
+            Proof(obj.id, "talent", t.id, None, date.fromisoformat(state.declared[f"talent:{t.id}"])) for t in targets
+        )
+    return out
 
 
 def effective_validations(catalog: Catalog, state: State) -> dict[str, date]:

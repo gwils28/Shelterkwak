@@ -116,6 +116,14 @@ def test_invalid_talent_is_rejected(catalog: Catalog, talent_id: str, change, me
         Catalog.model_validate(data)
 
 
+@pytest.mark.parametrize("target", ["soin.petits_soins", "inexistant"])
+def test_redundancy_list_targets_critical_talents_only(catalog: Catalog, target: str) -> None:
+    data = catalog.model_dump()
+    next(o for o in data["objectives"] if o["id"] == "competences.relais_gestes")["redundancy"].append(target)
+    with pytest.raises(ValueError, match="pas un talent critique"):
+        Catalog.model_validate(data)
+
+
 def test_purchase_references_target_existing_cards(catalog: Catalog) -> None:
     assert catalog.references, "catalog/references.yaml est chargé"
     items = {it.id for it in catalog.items}

@@ -321,15 +321,22 @@ export function holders(data: TalentData): number {
   return Math.max(1, Math.trunc(Number(data.holders) || 1));
 }
 
-/** Objectifs `redundancy` : chaque talent critique acquis (du lieu de vie) est maîtrisé par deux personnes. */
+/**
+ * Objectifs `redundancy` : les talents critiques visés (du lieu de vie) sont tous acquis, à deux personnes.
+ * `redundancy: true` vise tous les talents critiques du lieu de vie, une liste ne vise que ces talents.
+ */
 function redundancyProofs(catalog: Catalog, state: State): Proof[] {
-  const targets = catalog.objectives.filter((o) => o.redundancy).map((o) => o.id);
   const context = state.household?.context;
-  const critical = catalog.talents.filter((t) => t.critical && state.talents.has(t.id) && (!context || t.contexts.includes(context)));
-  if (!targets.length || !critical.length || critical.some((t) => holders(state.talents.get(t.id)!) < 2)) return [];
-  return targets.flatMap((id) =>
-    critical.map((t) => ({ objective_id: id, kind: "talent" as const, source_id: t.id, tier: null, on: state.declared.get(`talent:${t.id}`)! })),
-  );
+  return catalog.objectives.flatMap((obj) => {
+    if (!obj.redundancy) return [];
+    const wanted = Array.isArray(obj.redundancy) ? obj.redundancy : null;
+    const targets = catalog.talents.filter(
+      (t) => t.critical && (!wanted || wanted.includes(t.id)) && (!context || t.contexts.includes(context)),
+    );
+    const data = (id: string) => state.talents.get(id);
+    if (!targets.length || targets.some((t) => !data(t.id) || holders(data(t.id)!) < 2)) return [];
+    return targets.map((t) => ({ objective_id: obj.id, kind: "talent" as const, source_id: t.id, tier: null, on: state.declared.get(`talent:${t.id}`)! }));
+  });
 }
 
 /** Validations manuelles et preuves réunies : la plus récente date l'emporte. */

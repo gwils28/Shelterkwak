@@ -225,10 +225,14 @@ Voir `docs/conseil/2026-11-11-competences.md`.
   de plus fait retomber la preuve. Un objet ne prouve jamais un tel objectif. Seul
   `sante.adrenaline_formation` le porte : l'ajouter aux objectifs « chaque adulte » déjà prouvés
   (légitime défense, critères de départ) ferait retomber des preuves existantes.
-- **`redundancy` sur un objectif** (`competences.redondance`) : prouvé quand au moins un talent
-  critique du lieu de vie est acquis et que tous le sont avec `holders` ≥ 2. Une preuve par talent
-  critique, datée de sa dernière déclaration (celle qui fixe le compteur), pas d'`acquired_on`.
-  Ne se met dans aucun `proves`.
+- **`redundancy` sur un objectif** : `true` vise tous les talents critiques du lieu de vie
+  (`competences.redondance`, palier 8), une liste ne vise que ces talents critiques
+  (`competences.relais_gestes`, palier 5). Prouvé quand chaque talent visé est **acquis** et a
+  `holders` ≥ 2 : un talent visé non coché bloque la preuve (avant le 03/12, seuls les talents acquis
+  comptaient, et « Alerter » à deux suffisait au palier 9). Une preuve par talent visé, datée de sa
+  dernière déclaration (celle qui fixe le compteur), pas d'`acquired_on`. Ne se met dans aucun
+  `proves`. Pour un adulte seul, un proche joignable en quelques minutes compte dans `holders` : seuls
+  les titres et la fiche le disent, la règle ne change pas. Voir `docs/conseil/2026-12-03.md`.
 - **`refresh_days`** : badge « à entretenir » quand `acquired_on` (sinon la déclaration) + délai est
   passé ; affichage seulement, ni retrait ni effet sur les preuves. Refusé au chargement si un
   objectif prouvé porte déjà `revalidate_days` ou `due_month`. « Recyclé aujourd'hui » émet un
