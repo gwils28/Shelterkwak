@@ -10046,15 +10046,15 @@
        "child": "Souvent salés : à faire goûter avant une crise, ou pour les adultes."
       },
       {
-       "id": "chocolat",
-       "name": "Chocolat noir",
-       "unit": "tablette de 100 g",
-       "amount_per_unit": 550.0,
+       "id": "oleagineux",
+       "name": "Amandes, noisettes ou noix de cajou nature",
+       "unit": "sachet de 200 g",
+       "amount_per_unit": 1200.0,
        "share": 6,
-       "keeps": "12 à 18 mois",
-       "keeps_months": 12,
-       "note": "Pour le moral.",
-       "child": ""
+       "keeps": "9 à 12 mois",
+       "keeps_months": 9,
+       "note": "Protéines et bonnes graisses, à grignoter sans préparation. En cas d'allergie : graines de tournesol ou de courge.",
+       "child": "Jamais entières avant 5 ans (étouffement) : en poudre, dans une compote."
       },
       {
        "id": "legumineuses",

@@ -144,13 +144,13 @@ describe("inventaire", () => {
     const auto = { category: "alimentation", need_per_day: 5300 } as Autonomy;
     const art = (basket: string, quantity: number, expires_on: string | null = null): StockData =>
       ({ id: `${basket}-${quantity}`, name: basket, category: "alimentation", quantity, unit_label: "", amount_per_unit: 1, expires_on, basket });
-    const [basket] = reserveBaskets(vivres, [art("sardines", 6), art("biscottes", 1), art("chocolat", 2, "2026-01-01")], auto, "2026-11-11");
+    const [basket] = reserveBaskets(vivres, [art("sardines", 6), art("biscottes", 1), art("oleagineux", 2, "2026-01-01")], auto, "2026-11-11");
     expect(basket.tier.tier).toBe("commun");
     expect(basket.need).toBe(15900);
     const row = (id: string) => basket.rows.find((r) => r.line.id === id)!;
     expect(row("sardines")).toMatchObject({ target: 6, have: 6, status: "full" });
     expect(row("biscottes")).toMatchObject({ target: 2, have: 1, status: "partial" });
-    expect(row("chocolat")).toMatchObject({ have: 0, status: "empty" }); // périmé : ne compte plus
+    expect(row("oleagineux")).toMatchObject({ have: 0, status: "empty" }); // périmé : ne compte plus
     expect(row("compotes").target).toBe(12);
     expect(basket.full).toBe(1);
     // Sans membre, au moins une unité par ligne.
