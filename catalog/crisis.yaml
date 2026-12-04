@@ -82,6 +82,16 @@ scenarios:
       - "Couper l'électricité et le gaz."
       - "Ne pas prendre la voiture : 30 cm d'eau suffisent à l'emporter."
       - "Ne jamais traverser une zone inondée à pied."
+  - id: voiture_eau
+    name: Voiture dans l'eau
+    icon: "🚗"
+    tags_any: [vehicule]
+    steps:
+      - "Vigilance orange ou rouge pluie-inondation : trajet reporté. Eau sur la route : demi-tour. L'école garde les enfants."
+      - "Voiture prise : ceinture détachée, vitre ouverte tout de suite ; sinon briser la vitre trempée repérée, dans un coin."
+      - "Enfants détachés du plus grand au plus petit, poussés dehors par la vitre, puis sortir. Ne jamais attendre que l'habitacle se remplisse."
+      - "Dehors : rive proche et eau calme, sinon rester sur le toit ; jamais nager dans le courant."
+      - "Appeler le 112 une fois dehors, pas avant."
   - id: canicule
     name: Canicule
     icon: "🌡️"

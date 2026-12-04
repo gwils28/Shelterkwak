@@ -532,3 +532,11 @@ references:
     refs:
       - {brand: "Ortlieb", model: "Atrack 25", price: "170-220 €", market: france, why: "Sac à dos soudé à ouverture dorsale TIZIP étanche, vrai système de portage, garantie de 5 ans."}
       - {brand: "Itiwit (Decathlon)", model: "Sac à dos étanche 20 L", price: "40 €", market: france, why: "Roll-top IPX6 simple et accessible en magasin ; résiste à la pluie et aux vagues, pas à l'immersion."}
+
+  - item: kit_vehicule
+    tier: rustique
+    criteria: "Un poinçon à ressort (on appuie dans un coin de la vitre, pas d'élan à prendre) et un coupe-ceinture à lame protégée dans une encoche, fixés là où la main les atteint ceinture bouclée, un par place avant ; il ne sert que sur le verre trempé (vitres latérales le plus souvent) et reste inutile sur le verre feuilleté du pare-brise et de nombreuses vitres latérales récentes."
+    checked: 2026-12-04
+    refs:
+      - {brand: "Lifehammer", model: "Evolution (avec support Quick Click)", price: "25-35 €", market: europe, why: "Tête céramique poussée par un ressort qui se réarme seule, donc plusieurs vitres de suite ; lame Solingen pour la ceinture, support fixe livré, annoncé certifié TÜV."}
+      - {brand: "resqme", model: "Original porte-clés (lot de 2) avec kit d'accessoires clip pare-soleil", price: "10-18 €", market: france, why: "Le petit outil à ressort le plus diffusé chez les secours, fabriqué aux États-Unis, certifié TÜV, distribué depuis Nantes ; un par place avant sur le pare-soleil, à remplacer après usage ou tous les 5 à 10 ans."}

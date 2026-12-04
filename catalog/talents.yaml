@@ -88,7 +88,7 @@ specialties:
     name: Protecteur
     icon: 🛡️
     description: "Éviter, dissuader, se mettre à l'abri, et ne se défendre que dans le cadre de la loi : protéger les siens sans se mettre en faute."
-    branches: [Évitement, Domicile, Cadre et entraînement]
+    branches: [Évitement, Domicile, Cadre et entraînement, Route]
     titles: [Vigilant, Veilleur, Garde, Protecteur, Bouclier du foyer]
 
   - id: rassembleur
@@ -1028,6 +1028,17 @@ talents:
     criteria: "Savoir transmettre au foyer l'évitement, les dégagements et les règles de la légitime défense, et l'avoir fait ; mise en situation encadrée suivie."
     requires: [protecteur.vulnerables, protecteur.voisinage, protecteur.pratique]
     proves: [defense.transmission, defense.mise_en_situation]
+
+  - id: protecteur.voiture_eau
+    specialty: protecteur
+    name: Voiture dans l'eau
+    icon: 🚗
+    row: 1
+    col: 4
+    description: "On meurt d'abord en voulant passer : eau sur la route, demi-tour. Si la voiture est prise, il reste environ une minute."
+    criteria: "Ceinture détachée, vitre ouverte tout de suite (sinon briser la vitre trempée repérée, dans un coin), enfants détachés du plus grand au plus petit et poussés dehors par la vitre, puis sortir. Ne jamais attendre que l'habitacle se remplisse, pas de téléphone avant d'être dehors, 112 une fois sorti. Dehors : rejoindre la rive si elle est proche et l'eau calme, sinon rester sur le toit ; jamais nager dans le courant. Exercice à sec dans sa voiture : marquage de chaque vitre lu, brise-vitre atteint ceinture bouclée, harnais du siège auto détaché les yeux fermés."
+    refresh_days: 365
+    proves: [mobilite.voiture_eau]
 
   # ======================================================================
   # Rassembleur

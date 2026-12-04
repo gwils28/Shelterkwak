@@ -1102,6 +1102,12 @@
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
      },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "mobilite.aide_technique": {
       "status": "na",
       "progress": 0.0,
@@ -3428,6 +3434,12 @@
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
      },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "mobilite.aide_technique": {
       "status": "na",
       "progress": 0.0,
@@ -5359,12 +5371,12 @@
      {
       "n": 3,
       "state": "future",
-      "required_total": 24,
+      "required_total": 25,
       "required_done": 19,
       "optional_total": 0,
       "optional_done": 0,
       "cracked": false,
-      "progress": 0.7916666666666666
+      "progress": 0.76
      },
      {
       "n": 4,
@@ -5435,7 +5447,7 @@
      "abri": 1,
      "securite": 3,
      "communication": 3,
-     "mobilite": 3,
+     "mobilite": 2,
      "competences": 3,
      "finances": 3,
      "communaute": 3,
@@ -5983,6 +5995,12 @@
       "progress": 1.0,
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
+     },
+     "mobilite.voiture_eau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
      },
      "mobilite.aide_technique": {
       "status": "na",
@@ -8392,6 +8410,12 @@
       "progress": 1.0,
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
+     },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
      },
      "mobilite.aide_technique": {
       "status": "na",
@@ -10825,6 +10849,12 @@
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
      },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "mobilite.aide_technique": {
       "status": "na",
       "progress": 0.0,
@@ -13204,6 +13234,12 @@
       "progress": 1.0,
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
+     },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
      },
      "mobilite.aide_technique": {
       "status": "na",
@@ -15585,6 +15621,12 @@
       "progress": 0.0,
       "validated_at": "2026-11-02",
       "expires_on": "2027-05-01"
+     },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
      },
      "mobilite.aide_technique": {
       "status": "todo",
@@ -18218,6 +18260,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "mobilite.aide_technique": {
       "status": "na",
       "progress": 0.0,
@@ -20783,6 +20831,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "mobilite.aide_technique": {
       "status": "na",
       "progress": 0.0,
@@ -23176,6 +23230,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "mobilite.voiture_eau": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "mobilite.aide_technique": {
       "status": "na",
       "progress": 0.0,
@@ -25304,6 +25364,12 @@
      },
      "mobilite.sac": {
       "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "mobilite.voiture_eau": {
+      "status": "na",
       "progress": 0.0,
       "validated_at": null,
       "expires_on": null
@@ -27868,6 +27934,12 @@
      },
      "mobilite.sac": {
       "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "mobilite.voiture_eau": {
+      "status": "na",
       "progress": 0.0,
       "validated_at": null,
       "expires_on": null

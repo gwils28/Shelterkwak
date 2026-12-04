@@ -1444,6 +1444,8 @@ items:
     name: Kit véhicule
     icon: 🚗
     description: "Le réservoir ne descend jamais sous la moitié."
+    objectives: [mobilite.voiture_eau]
+    caution: "Le brise-vitre ne casse que le verre trempé. Beaucoup de voitures récentes ont des vitres latérales en verre feuilleté, qui résiste à tous les brise-vitres : lire le marquage gravé dans le coin de chaque vitre (« tempered » ou « ESG » : trempé ; « laminated », « LSG » ou « VSG » : feuilleté) et repérer la vitre trempée la plus proche des sièges. Si toutes sont feuilletées, la sortie, c'est la vitre ouverte tout de suite ; l'outil sert encore à couper une ceinture bloquée."
     tiers:
       - tier: rustique
         contents: "Le minimum légal et un peu plus"
@@ -1451,6 +1453,7 @@ items:
           - "Gilet et triangle"
           - "Lampe"
           - "Couverture"
+          - "Deux brise-vitres coupe-ceinture à ressort, fixés à portée du conducteur et du passager avant (jamais dans la boîte à gants)"
       - tier: commun
         contents: "Rester bloqué quelques heures"
         objectives: [mobilite.vehicule]
