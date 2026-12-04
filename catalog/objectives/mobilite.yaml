@@ -13,6 +13,12 @@ objectives:
     requires_tags: [vehicule]
     title: Réservoir jamais sous la moitié et kit véhicule (couverture, eau, câbles)
     revalidate_days: 180
+  - id: mobilite.voiture_eau
+    level: 3
+    requires_tags: [vehicule]
+    kind: skill
+    title: "Route inondée : demi-tour ; vigilance orange ou rouge pluie-inondation : trajet reporté ; les adultes qui prennent la route savent sortir d'une voiture dans l'eau"
+    why: "En crue, on meurt surtout en voulant passer : un radier, un gué, une route en creux, souvent de nuit ou pour aller chercher les enfants. L'école garde les enfants : on n'y va pas sous l'orage. Repérer les points bas de ses trajets habituels et un itinéraire de repli. Si la voiture est prise, il reste environ une minute pour sortir par la vitre ; une personne âgée ou à mobilité réduite n'en sortira souvent pas : pour elle, la seule protection est de ne pas partir."
   - id: mobilite.velo
     level: 4
     required: false

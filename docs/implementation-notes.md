@@ -239,8 +239,8 @@ Voir `docs/conseil/2026-11-11-competences.md`.
   `talent.set` daté du jour, ce qui redate aussi les preuves.
 - **`retired`** : le talent n'occupe plus de case et sort des compteurs de l'arbre ; coché, il
   s'affiche sous « Hors de la grille » et prouve toujours. Un talent actif ne peut pas en dépendre.
-- **Quatre branches** : le Soigneur a une branche « Accidents et climat ». Sur téléphone, les
-  titres de branche passent sur deux lignes.
+- **Quatre branches** : le Soigneur a une branche « Accidents et climat », le Protecteur une branche
+  « Route » (2026-12-04). Sur téléphone, les titres de branche passent sur deux lignes.
 
 ## Front sur GitHub Pages, serveur facultatif (2026-11-26)
 - **Serveur configurable** (`ServerConfig` dans `store.ts`, gardé dans IndexedDB `meta.server`) :
@@ -269,3 +269,20 @@ Voir `docs/conseil/2026-11-11-competences.md`.
   Réconfort, qui reste. Elle est remplacée par `oleagineux` (amandes, noisettes ou noix de cajou,
   même part de 6 %). Un article ancien qui cite `chocolat` compte toujours ses calories dans la
   réserve, mais ne remplit plus de ligne du panier. L'id `chocolat` ne se réutilise pas.
+
+## Voiture dans l'eau (2026-12-04)
+- Objectif `mobilite.voiture_eau` (palier 3, requis, tag `vehicule`, `kind: skill`) : prévention
+  (demi-tour, trajet reporté en vigilance orange ou rouge) et sortie d'une voiture dans l'eau. Pour
+  tous les foyers motorisés, pas seulement `risque_inondation` : on se fait piéger loin de chez soi.
+  Un foyer motorisé déjà au palier 3 ou plus redescend au palier 2 tant qu'il ne l'a pas validé.
+- Pas d'`every_adult` : le moteur compterait les seniors dépendants, qui ne sortiront pas par une
+  vitre, et bloquerait le palier 3 (même raison que le refus du 03/12). Le titre dit « les adultes
+  qui prennent la route ».
+- Prouvé par le talent `protecteur.voiture_eau` (nouvelle branche « Route », rang 1, non critique
+  car un talent ne filtre pas par tag, `refresh_days: 365`, donc pas de `revalidate_days` sur
+  l'objectif). Les rangs 1 à 4 des arbres concernés étaient pleins, le rang 5 est celui du maître.
+- `kit_vehicule` : deux brise-vitres au palier rustique, mise en garde sur le verre feuilleté, lien
+  `objectives` au niveau de la carte (un objectif compétence ne se lie pas à un palier).
+- Fiche de crise `voiture_eau` (tag `vehicule`). Pas d'outil de découpe du verre feuilleté.
+  Voir `docs/conseil/2026-12-04-voiture-eau.md`.
+
