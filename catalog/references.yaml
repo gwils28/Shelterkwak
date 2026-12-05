@@ -579,3 +579,84 @@ references:
     refs:
       - {brand: "Sjöbergs", model: "Elite 2000", price: "1 700-1 850 €", market: europe, why: "Établi suédois en hêtre massif, plateau de 85 mm sur 1,80 m, 125 kg, presse avant de 740 mm et quatre valets ronds, la référence des ébénistes amateurs exigeants."}
       - {brand: "Ulmia", model: "Hobelbank Modell 3 (plateau 2 000 mm)", price: "1 650-2 150 €", market: europe, why: "Établi de menuisier allemand fabriqué depuis des générations, à presses à vis, qui se retrouve encore en état sur le marché de l'occasion des décennies plus tard."}
+
+  - item: porte_securisee
+    tier: commun
+    criteria: "Un cylindre européen certifié A2P (une étoile au moins) d'une marque de serrurerie, avec carte de propriété pour que les doubles ne se fassent que sur présentation, à la bonne longueur (il ne dépasse pas de la porte, sinon il se casse) et conforme à EN 1303."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Bricard", model: "Serial S A2P* double entrée 30x30 (réf. 4315070, sans protecteur)", price: "75-90 €", market: france, why: "Le cylindre de base des serruriers : 4 clés réversibles, anti-bumping breveté BKP, inserts anti-perçage, 10 ans de garantie annoncés par le fabricant."}
+      - {brand: "Vachette (Assa Abloy)", model: "Radial NT+ A2P** 32,5x32,5 (27482000)", price: "240-260 €", market: france, why: "Deux étoiles A2P, boucliers en carbure de tungstène contre le perçage, carte de propriété, quatre clés de couleur."}
+  - item: porte_securisee
+    tier: confirme
+    criteria: "Une serrure multipoints en applique certifiée A2P (3 points au moins), avec le cylindre prévu par la certification, posée par un serrurier sur une porte pleine qui tient les gâches ; la certification ne vaut qu'avec son cylindre, et une serrure A2P sur une porte creuse ne retarde pas grand-chose."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Picard Serrures", model: "Kleops A2P* 3 points à pompe, cylindre VAK (tringle en plus)", price: "750-800 €", market: france, why: "Serrure haut de gamme certifiée CNPP, pênes haut, bas et latéral, cylindre fourni avec carte de propriété, d'un fabricant de serrurerie de sûreté français."}
+      - {brand: "Bricard", model: "Série 73 A2P 3 points en applique (sans cylindre)", price: "300-480 €", market: france, why: "Serrure 3 points certifiée A2P d'une marque des serruriers, à compléter avec un cylindre Bricard A2P à protecteur (200 € environ)."}
+  - item: porte_securisee
+    tier: epique
+    criteria: "Un bloc-porte (vantail, bâti et serrure) certifié A2P BP1 au moins, vendu et posé par un installateur agréé du fabricant, avec le numéro de certificat CNPP sur le devis ; la certification ne vaut qu'avec la pose prévue. Pour un locataire, accord écrit du propriétaire (et de la copropriété pour une porte palière)."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Fichet", model: "Palieris G371 (bloc-porte palière A2P BP1)", price: "1 500-3 000 €", market: france, why: "Bloc-porte palière à recouvrement et bâti acier 20/10 mm, chez la marque de référence de la porte blindée en France, posé par le réseau Fichet ; prix sur devis, fourchette des guides pour un BP1 posé."}
+      - {brand: "Picard Serrures", model: "Diamant 2 (bloc-porte palière A2P BP1, 70 mm)", price: "2 200-3 500 €", market: france, why: "Bloc-porte sur mesure de 70 mm avec entrebâilleur intégré, déverrouillable de l'extérieur avec la clé, et serrure A2P de 3 à 5 points ; prix sur devis."}
+  - item: alarme
+    tier: commun
+    criteria: "Un projecteur LED à détecteur infrarouge en 230 V d'une marque d'éclairage professionnelle : détection orientable sur 180° à une dizaine de mètres, IP44 au moins, durée et seuil crépusculaire réglables, garantie longue ; posé assez haut pour qu'on ne puisse pas le dévisser à la main."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Steinel", model: "XLED home 2 S (1 550 lm)", price: "100-120 €", market: france, why: "Le fabricant allemand du détecteur de présence, capteur 180° à 10 m, IP44, LED de 25 000 h, 5 ans de garantie commerciale annoncés."}
+      - {brand: "Steinel", model: "XLED home 2 XL (2 124 lm)", price: "150-160 €", market: france, why: "Même projecteur en plus puissant pour une cour, une allée ou un grand jardin."}
+  - item: alarme
+    tier: confirme
+    criteria: "Une alarme sans fil EN 50131 grade 2 (NF&A2P 2 boucliers si l'assureur l'exige), radio bidirectionnelle supervisée en 868 MHz qui signale le brouillage, centrale et sirène qui tiennent sur batterie pendant une coupure, contacts d'ouverture sur les accès, un détecteur de mouvement et une sirène intérieure."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Ajax", model: "StarterKit 2 (Hub 2) et sirène intérieure HomeSiren Jeweller", price: "400-450 €", market: france, why: "Système des installateurs européens, radio Jeweller en 868 MHz, 16 h de batterie de secours dans la centrale, gamme déclarée grade 2, extensible sans changer de centrale ; pas NF&A2P."}
+      - {brand: "Homiris (EPS)", model: "Formule Confort (matériel fourni, sirène 105 dB)", price: "22-28 €/mois", market: france, why: "Pour ne rien acheter : alarme posée, entretenue et piles changées par l'opérateur, engagement de 12 mois."}
+  - item: alarme
+    tier: epique
+    criteria: "Une télésurveillance assurée par un centre certifié APSAD (référentiel I31), avec levée de doute (images ou écoute) avant l'appel au 17, l'intervention d'un agent et la maintenance comprises ; regarder la durée d'engagement et les frais de résiliation avant de signer. La caméra filme l'entrée côté logement, jamais la voie publique."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Homiris (EPS)", model: "Formule Sérénité", price: "32-40 €/mois", market: france, why: "Centres de télésurveillance EPS certifiés APSAD P5, levée de doute par un opérateur, envoi d'un agent, police ou pompiers, engagement de 12 mois seulement."}
+      - {brand: "Verisure", model: "Télésurveillance résidentielle (centrale, détecteur à images, lecteur de badges)", price: "35-50 €/mois", market: france, why: "Leader du marché, télésurveillance certifiée APSAD P3, mais 199 à 399 € HT d'installation et 36 mois d'engagement."}
+  - item: equipement_combat
+    tier: rustique
+    criteria: "Un protège-dents thermoformable d'une marque spécialisée, qui tient sans qu'on serre les dents et laisse respirer (ou moulé chez le dentiste), et des bandes semi-élastiques de 4,5 m à scratch, deux paires pour en laver une."
+    checked: 2026-12-05
+    refs:
+      - {brand: "OPRO", model: "Gold Self-Fit (adulte)", price: "20-35 €", market: france, why: "Protège-dents britannique de niveau compétition, double couche, traité antimicrobien, vendu en grande surface de sport."}
+      - {brand: "Fairtex", model: "Bandes HW2 4,5 m", price: "25-30 €", market: europe, why: "Bandes semi-élastiques de la marque thaïlandaise des salles de boxe thaï, à la longueur qui va avec des gants de 14 à 16 oz."}
+  - item: equipement_combat
+    tier: commun
+    criteria: "Des gants d'entraînement de 16 oz (14 oz pour un gabarit léger) en cuir véritable, mousse en couches qui ne s'écrase pas, fermeture à scratch pour s'équiper seul, d'une marque de club ; les gants en synthétique à 30 € se tassent en quelques mois."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Fairtex", model: "BGV1 Universal 16 oz", price: "130-145 €", market: france, why: "Le gant de référence des salles de boxe thaï et de boxe anglaise, en cuir, qui dure des années d'entraînement."}
+      - {brand: "Cleto Reyes", model: "Gants d'entraînement à scratch 16 oz", price: "220-270 €", market: europe, why: "Gants mexicains en cuir de chèvre cousus main, la référence historique des boxeurs pros."}
+      - {brand: "Cleto Reyes", model: "Hook & Loop Training Gloves 16 oz", price: "260-280 $", market: usa, why: "Même gant, très répandu dans les salles de boxe américaines."}
+  - item: equipement_combat
+    tier: confirme
+    criteria: "Des protège-tibias en cuir qui couvrent le cou-de-pied et tiennent par des scratchs larges sans tourner, et un casque d'entraînement qui protège les pommettes sans boucher la vue ; essayer la taille, un casque trop grand bouge à l'impact."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Twins Special", model: "SGL10 (cuir)", price: "100-140 €", market: france, why: "Protège-tibias thaïlandais en cuir pleine fleur, tibia et cou-de-pied, le classique des clubs de boxe thaï et de kick-boxing."}
+      - {brand: "Fairtex", model: "Casque HG13 Diagonal Vision", price: "120-150 €", market: europe, why: "Casque à couverture complète et barre frontale en diagonale qui dégage le champ de vision, en cuir, de la marque des salles thaïes."}
+      - {brand: "Fairtex", model: "SP5 Competition Shin Guards", price: "80-105 $", market: usa, why: "Protège-tibias léger et compact de Fairtex, très répandu dans les salles américaines."}
+  - item: equipement_combat
+    tier: epique
+    criteria: "Un sac lourd de club, enveloppe épaisse et coutures renforcées, de préférence vendu vide pour le remplir au poids voulu (et payer moins de port), fixé à une poutre ou à une potence qui supporte le choc ; des paos en cuir pour travailler à deux."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Fairtex", model: "HB6 Banana Bag 6 ft (vendu vide)", price: "160-170 $", market: usa, why: "Le sac long des salles de boxe thaï, 1,80 m pour frapper du poing au tibia, à remplir de chutes de tissu sur place."}
+      - {brand: "Metal Boxe", model: "Sac de frappe Carbon Fight cuir 120 cm", price: "600-650 €", market: france, why: "Marque française d'équipement de club, enveloppe en cuir pour durer sous les frappes quotidiennes."}
+      - {brand: "Fairtex", model: "Paos KPLC2 Curved Thai Kick Pads", price: "155-170 $", market: usa, why: "Paos courbés en cuir de vache qui encaissent coups de pied et genoux, le modèle des entraîneurs."}
+  - item: equipement_combat
+    tier: legendaire
+    criteria: "Un tatami en mousse de polyéthylène réticulé de 4 cm qui amortit les chutes, surface antidérapante qui ne brûle pas la peau, conforme à EN 12503 (ou homologué par la fédération internationale de judo), sur au moins 2 x 3 m pour deux personnes ; une marque de club plutôt que des dalles puzzle de jardin."
+    checked: 2026-12-05
+    refs:
+      - {brand: "Trocellen (Progame)", model: "Tatami Multisport 4 cm, dalle de 1 x 1 m", price: "40-45 € la dalle", market: europe, why: "Fabricant italien des tatamis de compétition, réversible et réassemblable en surfaces de formes variées, chez un revendeur européen d'arts martiaux."}
+      - {brand: "Trocellen (Progame)", model: "TIS Training 2 x 1 m, 4 cm (judo)", price: "95-100 € la dalle", market: europe, why: "Tatami de judo à grandes dalles de 2 m², moins de joints qui s'écartent sous les chutes."}
