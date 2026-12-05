@@ -6,7 +6,7 @@ import {
   crackAt,
   DEFAULT_TOWER_COLOR,
   halfAt,
-  PLAQUE_X,
+  PLAQUE_H,
   plaqueY,
   romanNumeral,
   type TowerColor,
@@ -101,13 +101,13 @@ export function Tower({ tiers, level, goalLevel, onSelect, color = DEFAULT_TOWER
             {t?.cracked && <path className="tower-crack" clipPath={`url(#${uid}-c${c.n})`} d={crackAt(c.n)} />}
             <rect
               className="tower-plaque"
-              x={PLAQUE_X - plaqueWidth(c.n) / 2}
-              y={plaqueY(c.n) - 7}
+              x={CX - plaqueWidth(c.n) / 2}
+              y={plaqueY(c.n) - PLAQUE_H / 2}
               width={plaqueWidth(c.n)}
-              height={14}
-              rx={2.5}
+              height={PLAQUE_H}
+              rx={2}
             />
-            <text className="tower-numeral" x={PLAQUE_X} y={plaqueY(c.n)} textAnchor="middle" dominantBaseline="central">
+            <text className="tower-numeral" x={CX} y={plaqueY(c.n)} textAnchor="middle" dominantBaseline="central">
               {romanNumeral(c.n)}
             </text>
             {goalLevel === c.n && <circle className="tower-goal" cx={CX + halfAt(c.n, mid) + 13} cy={mid} r={6} />}
@@ -119,5 +119,5 @@ export function Tower({ tiers, level, goalLevel, onSelect, color = DEFAULT_TOWER
 }
 
 function plaqueWidth(n: number): number {
-  return 10 + 6.5 * romanNumeral(n).length;
+  return 6 + 5 * romanNumeral(n).length;
 }

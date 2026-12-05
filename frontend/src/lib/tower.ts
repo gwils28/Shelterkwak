@@ -177,7 +177,7 @@ function buildCourse(k: number, rnd: () => number): CourseArt {
     const lip = `M${CX - 114},418 H${CX + 114} L${CX + 112},410 H${CX - 112} Z`;
     shapes.push({ part: "m", d: outline(k) });
     rects = brickRows(rnd, k, 450, 418, 10.7, 30, STONES);
-    shapes.push({ part: "s1", d: lip }, { part: "d", d: `M${CX - 14},450 V428 A14,14 0 0 1 ${CX + 14},428 V450 Z` });
+    shapes.push({ part: "s1", d: lip }, { part: "d", d: `M${CX - 14},450 V434 A14,14 0 0 1 ${CX + 14},434 V450 Z` });
     clip += lip;
     box[0] = CX - 122;
     box[2] = 244;
@@ -187,7 +187,7 @@ function buildCourse(k: number, rnd: () => number): CourseArt {
   } else if (k >= 3 && k <= 6) {
     shapes.push({ part: "m", d: outline(k) });
     rects = brickRows(rnd, k, c.bottom, c.top, 8.8, 20, BRICKS, k);
-    if (k === 4 || k === 6) rects.push({ part: "d", x: CX - 3.5, y: c.top + 10, w: 7, h: 24, rx: 3.5 });
+    if (k === 4 || k === 6) rects.push({ part: "d", x: CX - 3.5, y: c.top + 16, w: 7, h: 22, rx: 3.5 });
   } else if (k === 7) {
     clip = `M${CX - 82},178 H${CX + 82} V200 H${CX - 82} Z`;
     rects = [
@@ -240,14 +240,16 @@ export function crackAt(n: number): string {
   return `M${r1(x + w * 0.72)},${y + 8} l-5,8 l5,6 l-6,9 l3,6`;
 }
 
-/** Plaque du numéro de palier : décalée à gauche de l'axe pour laisser libres porte et fenêtres. */
-export const PLAQUE_X = CX - 42;
+/** Hauteur de la plaque du numéro de palier, centrée sur l'axe de la tour. */
+export const PLAQUE_H = 10;
 
-/** Hauteur du centre de la plaque : au milieu de l'assise, sous le larmier du socle, sur le parapet de la couronne. */
+/** Hauteur du centre de la plaque : au milieu de l'assise, ou au-dessus de la porte et des fenêtres. */
 export function plaqueY(n: number): number {
-  if (n === 1) return 434;
-  if (n === MAX_LEVEL) return 118;
   const [, y, , h] = COURSE_ART[n - 1].box;
+  if (n === 1) return 414.5; // sur le larmier, au-dessus de la porte
+  if (n === 4 || n === 6) return y + 8; // au-dessus de la meurtrière
+  if (n === 8) return y + 8; // au-dessus de la fenêtre
+  if (n === MAX_LEVEL) return 118; // sur le parapet
   return y + h / 2;
 }
 

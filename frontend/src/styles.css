@@ -607,7 +607,7 @@ details.fold .count {
 }
 /* Numéro romain du palier, gravé sur une plaque de pierre. */
 .tower-plaque {
-  stroke-width: 1;
+  stroke-width: 0.8;
 }
 .course.built .tower-plaque { fill: #f3e6cb; stroke: #c9b088; }
 .course.current .tower-plaque { fill: var(--tier-grey-light); stroke: var(--tier-grey); }
@@ -615,8 +615,8 @@ details.fold .count {
 .tower-numeral {
   font-family: Georgia, serif;
   font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.5px;
+  font-size: 8px;
+  letter-spacing: 0.3px;
   pointer-events: none;
 }
 .course.built .tower-numeral { fill: var(--ink); }
