@@ -4,14 +4,14 @@
 
 ## Moteur
 - **Niveau 0 « Débutant »** : le niveau 1 a ses propres critères ; un foyer qui ne les valide
-  pas tous est au niveau 0 (socle sans tambour). `levels.yaml` décrit donc les niveaux 0 à 9,
-  mais seuls les niveaux 1 à 9 ont des objectifs et des tambours.
+  pas tous est au niveau 0 (socle sans assise). `levels.yaml` décrit donc les niveaux 0 à 9,
+  mais seuls les niveaux 1 à 9 ont des objectifs et des assises.
 - **Palier sans objectif applicable** : il est considéré comme validé (par ex. certains
   objectifs de niveau 8 ne concernent pas un appartement). Chaque contexte garde au moins un
   objectif requis par palier (`test_every_context_can_reach_top_level_with_objectives`).
-- **Fissure** : la spec parlait d'une validation expirée sur un tambour bâti, ce qui ne peut
-  pas arriver avec des paliers bloquants (le tambour tomberait). La fissure signale donc ce
-  qui *va* faire tomber le tambour : validation ou stock qui expire sous 30 jours, ou bonus
+- **Fissure** : la spec parlait d'une validation expirée sur une assise bâtie, ce qui ne peut
+  pas arriver avec des paliers bloquants (l'assise tomberait). La fissure signale donc ce
+  qui *va* faire tomber l'assise : validation ou stock qui expire sous 30 jours, ou bonus
   expiré.
 - **Stocks** : un objectif `stock` est « à revalider bientôt » quand l'autonomie retombe
   sous le seuil une fois retirés les articles qui périment sous 30 jours.
@@ -34,7 +34,7 @@
   pour un journal lisible et un seul calcul de niveau (la spec prévoyait des opérations
   ordinaires suivies d'un marqueur).
 - **Aperçu avant enregistrement** : l'écran de résultat de l'interview est calculé sans rien
-  écrire ; l'opération est enregistrée au clic sur « Voir ma colonne ».
+  écrire ; l'opération est enregistrée au clic sur « Voir ma tour ».
 - **Section passée sans réponse** : « Suivant » enregistre « rien » pour les questions à choix
   multiples de la section (sinon le bilan des compétences n'était jamais validé).
 - **Date des opérations** : l'historique place une opération au jour de son horodatage UTC ;
@@ -52,7 +52,7 @@ déploiement sur Raspberry Pi.
 
 ## Conseil du 2026-11-06 (voir `docs/conseil/2026-11-06.md`)
 - **Sursis** : `GRACE_DAYS = 30` dans les deux moteurs. Une validation expirée passe en `grace`
-  (compte encore, fissure le tambour) puis en `expired`. Les stocks ne bénéficient pas du sursis.
+  (compte encore, fissure l'assise) puis en `expired`. Les stocks ne bénéficient pas du sursis.
 - **Saisons** : `due_month` est exclusif de `revalidate_days` (vérifié au chargement du catalogue).
 - **Animaux** : un membre est un animal si `member_tags[type] == "animaux"` (`Catalog.is_animal`,
   `isAnimal`). Le type `animal` existant est gardé (« Autre animal ») car il est stocké.
@@ -286,3 +286,16 @@ Voir `docs/conseil/2026-11-11-competences.md`.
 - Fiche de crise `voiture_eau` (tag `vehicule`). Pas d'outil de découpe du verre feuilleté.
   Voir `docs/conseil/2026-12-04-voiture-eau.md`.
 
+
+## La tour remplace les monuments (2026-12-05)
+- Les 21 monuments au choix (colonne, pyramide, tornade…) et leurs animations GSAP sont retirés :
+  ils n'avaient aucun lien entre eux ni avec l'app. Une seule tour d'échecs de 9 assises les
+  remplace (`frontend/src/lib/tower.ts`, `components/Tower.tsx`), sans animation ni décor.
+- Seule personnalisation : la couleur des briques, champ `tower_color` du foyer (dix teintes,
+  `brique` par défaut ou pour une valeur inconnue). Le champ `monument` des opérations déjà
+  écrites reste dans le journal et n'est plus lu. L'interrupteur d'animation (réglage local de
+  l'appareil) disparaît avec elles, comme la dépendance `gsap`.
+- Le vocabulaire suit : « tambour » devient « assise » dans l'interface et dans les messages des
+  deux moteurs (fixtures régénérées). L'onglet d'accueil s'appelle « Tour ».
+- Parcours de conception (logement en coupe, abri, dôme, forteresse, échelle sobre) dans
+  `docs/conseil/2026-12-04-foyer.md`.

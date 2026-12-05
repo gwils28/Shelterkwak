@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { MonumentPicker } from "../components/MonumentPicker";
-import { monumentOf } from "../lib/monument";
-import { useAnimationsPref } from "../lib/prefs";
+import { TowerColorPicker } from "../components/TowerColorPicker";
+import { towerColorOf } from "../lib/tower";
 import { MembersEditor } from "../components/MembersEditor";
 import { ShareGuide } from "../components/ShareGuide";
 import { BackupActions, ServerSettings } from "../components/SyncSettings";
@@ -30,7 +29,6 @@ const DECLARABLE_TAGS: { id: string; label: string }[] = [
 export function HouseholdPage() {
   const { catalog, dashboard, ops } = useFoyer();
   const [form, setForm] = useState<HouseholdData | null>(dashboard ? structuredClone(dashboard.household) : null);
-  const [animations, setAnimations] = useAnimationsPref();
   const [saved, setSaved] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -67,13 +65,9 @@ export function HouseholdPage() {
       </section>
 
       <section className="panel">
-        <h2>Monument</h2>
-        <p className="hint">La forme de ta progression. Changer de monument ne change rien au niveau.</p>
-        <MonumentPicker value={monumentOf(form.monument)} onChange={(monument) => set({ monument })} />
-        <label className="check-line">
-          <input type="checkbox" checked={animations} onChange={(e) => setAnimations(e.target.checked)} />
-          Animer le monument sur cet appareil (coupé d'office si le téléphone demande moins d'animations)
-        </label>
+        <h2>Couleur de la tour</h2>
+        <p className="hint">La teinte des briques de ta tour. Elle ne change rien au niveau.</p>
+        <TowerColorPicker value={towerColorOf(form.tower_color)} onChange={(c) => set({ tower_color: c.id })} />
       </section>
 
       <section className="panel">

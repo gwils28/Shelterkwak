@@ -41,9 +41,9 @@ async function onboarding(page) {
     else break;
   }
   await page.click('button:has-text("Estimer mon niveau")');
-  await page.waitForSelector("text=Voir ma colonne");
+  await page.waitForSelector("text=Voir ma tour");
   await shot(page, "1-resultat");
-  await page.click("text=Voir ma colonne");
+  await page.click("text=Voir ma tour");
   await page.waitForSelector("text=Prochaine étape");
 }
 
@@ -101,7 +101,7 @@ const syncText = async (page) => (await page.locator(".sync-badge").innerText())
   await p.locator(".sync-badge").click();
   await p.waitForFunction(() => document.querySelector(".sync-badge")?.textContent?.includes("Hors ligne"));
   check((await syncText(p)).includes("1 modif. en attente"), `badge hors ligne : « ${await syncText(p)} »`);
-  await p.click('nav >> text=Monument');
+  await p.click('nav >> text=Tour');
   const offlineLevel = await levelText(p);
   await shot(p, "2-telephone-hors-ligne");
 
@@ -127,7 +127,7 @@ const syncText = async (page) => (await page.locator(".sync-badge").innerText())
   await c.click('nav >> text=Objectifs');
   await c.waitForSelector('.objective:has-text("Croquettes du chien")', { timeout: 5000 });
   check(true, "le PC voit l'objectif perso");
-  await c.click('nav >> text=Monument');
+  await c.click('nav >> text=Tour');
   await c.waitForSelector(".hero");
   check((await levelText(c)) === offlineLevel, `même niveau sur les deux appareils (${offlineLevel})`);
   await shot(c, "3-pc");

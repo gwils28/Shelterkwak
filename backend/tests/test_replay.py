@@ -53,7 +53,7 @@ def test_invalid_custom_objective_is_ignored(catalog: Catalog) -> None:
 
 
 def test_history_records_time_based_drop(catalog: Catalog) -> None:
-    # La trousse (365 j) expire le 2027-11-02 ; le tambour tombe à la fin du sursis de 30 jours.
+    # La trousse (365 j) expire le 2027-11-02 ; l'assise tombe à la fin du sursis de 30 jours.
     h = replay.history(catalog, ops(onboard()), date(2027, 12, 15))
     assert [s["level"] for s in h.snapshots] == [2, 1]
     assert h.snapshots[1]["at"].startswith("2027-12-02")

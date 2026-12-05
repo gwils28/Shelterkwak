@@ -403,8 +403,9 @@ label.inline {
     grid-template-columns: 1fr;
   }
 }
-/* Le monument dans sa scène : teinte propre au monument, mêlée au fond de carte */
+/* La tour dans sa carte, sur un fond chaud */
 .hero {
+  --scene: #f1d9b5;
   position: relative;
   border-radius: 22px;
   padding: 18px 16px 12px;
@@ -462,15 +463,12 @@ label.inline {
   margin-top: 4px;
   color: var(--muted);
 }
-.hero .column-svg {
-  max-height: min(74vh, 720px);
+.hero .tower-svg {
+  max-height: min(70vh, 680px);
 }
 .hero > .hint {
   text-align: center;
   margin: 4px 0 0;
-}
-.ambient {
-  pointer-events: none;
 }
 .section-head {
   display: flex;
@@ -558,60 +556,115 @@ details.fold .count {
   font-size: 0.92rem;
 }
 
-/* ---------- Colonne ---------- */
-.column-svg {
+/* ---------- Tour ---------- */
+.tower-svg {
   width: 100%;
   height: auto;
   display: block;
   max-height: 72vh;
 }
-.drum-number {
+.tower-shadow {
+  fill: #2b2620;
+  opacity: 0.12;
+}
+/* Acquise : pierre claire et briques à la couleur du foyer (--brick-1..3, posées sur le SVG). */
+.course.built .p-m { fill: #e3d3b8; }
+.course.built .p-b1 { fill: var(--brick-1); }
+.course.built .p-b2 { fill: var(--brick-2); }
+.course.built .p-b3 { fill: var(--brick-3); }
+.course.built .p-s1 { fill: #d8c29c; }
+.course.built .p-s2 { fill: #c9b088; }
+.course.built .p-d { fill: #33281f; }
+.course.built .p-hl { fill: #f3e6cb; }
+/* En cours : gris, rempli d'or selon l'avancement. */
+.course.current .p-m { fill: var(--tier-grey-light); }
+.course.current .p-b1,
+.course.current .p-b3,
+.course.current .p-s1 { fill: var(--tier-grey); }
+.course.current .p-b2,
+.course.current .p-s2 { fill: color-mix(in srgb, var(--tier-grey) 88%, #000); }
+.course.current .p-d { fill: var(--tier-grey-dark); }
+.course.current .p-hl { fill: var(--tier-grey-light); }
+/* À venir : à peine esquissée. */
+.course.future .p-m,
+.course.future .p-hl { fill: var(--tier-ghost-light); }
+.course.future .p-b1,
+.course.future .p-b2,
+.course.future .p-b3,
+.course.future .p-s1,
+.course.future .p-s2 { fill: var(--tier-ghost); }
+.course.future .p-d { fill: var(--tier-ghost-dark); }
+.tower-progress {
+  fill: var(--gold);
+  opacity: 0.72;
+}
+.tower-crack {
+  fill: none;
+  stroke: #fffcf5;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Numéro romain du palier, gravé sur une plaque de pierre. */
+.tower-plaque {
+  stroke-width: 1;
+}
+.course.built .tower-plaque { fill: #f3e6cb; stroke: #c9b088; }
+.course.current .tower-plaque { fill: var(--tier-grey-light); stroke: var(--tier-grey); }
+.course.future .tower-plaque { fill: var(--tier-ghost-light); stroke: var(--tier-ghost); }
+.tower-numeral {
   font-family: Georgia, serif;
   font-weight: 700;
+  font-size: 11px;
   letter-spacing: 0.5px;
   pointer-events: none;
 }
-.drum.clickable {
+.course.built .tower-numeral { fill: var(--ink); }
+.course.current .tower-numeral,
+.course.future .tower-numeral { fill: var(--muted); }
+.tower-goal {
+  fill: none;
+  stroke: var(--gold-dark);
+  stroke-width: 2.5;
+}
+.course.clickable {
   cursor: pointer;
 }
-.tier-hit {
-  fill: transparent;
+.course.clickable:hover,
+.course.clickable:focus-visible {
+  filter: brightness(1.06);
+  outline: none;
 }
-.drum.clickable:hover .tier-hit {
-  fill: var(--accent);
-  fill-opacity: 0.08;
-}
-.drum.current .drum-label text:not(.sub) {
-  font-weight: 700;
-  fill: var(--accent);
-}
-.tier-progress rect {
-  fill: var(--line);
-}
-.tier-progress rect.done {
-  fill: var(--accent);
-}
-.crown.built {
-  filter: drop-shadow(0 0 6px rgba(240, 200, 90, 0.55));
-}
-.crack {
-  fill: none;
-  stroke: var(--danger);
+.course.clickable:focus-visible .p-m {
+  stroke: var(--accent);
   stroke-width: 2;
-  stroke-linejoin: bevel;
 }
-.drum-label text {
-  font-size: 14px;
-  fill: var(--ink);
-  font-family: Georgia, serif;
+.tower-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.drum.future .drum-label text {
-  fill: var(--muted);
+.tower-swatch {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
-.drum-label text.sub {
-  font-size: 12px;
-  fill: var(--muted);
-  font-family: system-ui, sans-serif;
+.tower-swatch span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.tower-swatch.selected {
+  border-color: var(--ink);
+}
+.tower-colors .hint {
+  margin: 8px 0 0;
 }
 /* ---------- Checklist ---------- */
 .checklist {
@@ -1870,23 +1923,6 @@ ul.articles li.expiring {
 .card-choice.selected {
   border: 2px solid var(--accent);
 }
-.monument-picker {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.monument-choice {
-  align-items: center;
-  text-align: center;
-}
-.monument-choice .column-wrap {
-  width: 100%;
-  max-width: 120px;
-}
-.monument-choice .column-svg {
-  max-height: 220px;
-}
 .question {
   border: none;
   padding: 0;
@@ -2133,36 +2169,6 @@ button.info-button[aria-expanded="true"] {
   color: var(--muted);
   font-size: 0.82rem;
 }
-.column-wrap {
-  position: relative;
-}
-.column-info-pop {
-  left: auto;
-  right: 0;
-  top: 0;
-}
-.drum-info {
-  cursor: pointer;
-}
-.drum-info circle {
-  fill: var(--panel);
-  stroke: var(--muted);
-  stroke-width: 1.2;
-}
-.drum-label .drum-info text {
-  font: italic 700 10px Georgia, serif;
-  fill: var(--muted);
-}
-.drum-info:hover circle,
-.drum-info[aria-expanded="true"] circle,
-.drum-info:focus-visible circle {
-  stroke: var(--accent);
-}
-.drum-label .drum-info:hover text,
-.drum-label .drum-info[aria-expanded="true"] text {
-  fill: var(--accent);
-}
-
 /* ---------- Crise ---------- */
 .crisis h3 {
   margin: 0 0 6px;

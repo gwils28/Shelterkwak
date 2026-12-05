@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { IconHousehold, IconJourney, IconMonument, IconObjectives, IconSkills, IconStock } from "./components/NavIcons";
+import { IconHousehold, IconJourney, IconObjectives, IconTower, IconSkills, IconStock } from "./components/NavIcons";
 import { SyncBadge } from "./components/SyncBadge";
 import { CrisisPage } from "./pages/Crisis";
 import { DashboardPage } from "./pages/Dashboard";
@@ -15,7 +15,7 @@ import { useFoyer } from "./store/hooks";
 // Six onglets : barre en bas sur téléphone, rail à gauche sur grand écran. La Crise reste hors des
 // onglets, en bouton toujours visible. Les adresses ne changent pas (favoris et liens existants).
 const NAV = [
-  { to: "/", label: "Monument", Icon: IconMonument },
+  { to: "/", label: "Tour", Icon: IconTower },
   { to: "/objectifs", label: "Objectifs", Icon: IconObjectives },
   { to: "/inventaire", label: "Inventaire", Icon: IconStock },
   { to: "/competences", label: "Compétences", Icon: IconSkills },

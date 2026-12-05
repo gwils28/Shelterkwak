@@ -9,16 +9,12 @@ Application locale (navigateur + serveur sur la machine de l'utilisateur) pour q
 suive sa préparation et son autonomie face aux crises civiles : coupure d'eau ou d'électricité,
 intempéries, pandémie, évacuation, rupture d'approvisionnement, crise économique.
 
-Le niveau du foyer est représenté par un **monument de 9 paliers**, choisi à l'accueil et
-modifiable dans l'onglet Foyer (champ `monument` du foyer) : colonne romaine (par défaut),
-pyramide d'Égypte, arbre, pyramide aztèque, tour Eiffel, statue de la Liberté, stalactites de
-glace, Grande Mosquée de Djenné (Mali), moaï, pagode, bouddha, fusée,
-tornade, massif Tamu (volcan sous-marin), cocotier, mont Everest, totem amérindien, phare,
-chutes d'Iguazú, Burj Khalifa ou panier de basket. Les paliers acquis prennent chacun leur
-couleur, le palier en cours et les suivants restent gris ; le couronnement (chapiteau, pyramidion,
-étoile, temple, phare, flamme, aurore boréale, œufs d'autruche, pukao, flèche, flamme du bouddha, décollage, éclair
-d'orage, surface de l'océan et navire de forage, noix de coco, drapeaux de prières, oiseau-tonnerre,
-lanterne, arc-en-ciel, flèche, ballon) s'illumine au niveau 9. Le niveau monte quand on valide des objectifs, et
+Le niveau du foyer est représenté par **une tour de 9 assises** (une tour d'échecs, la même pour
+tous les foyers) : socle et plinthe en pierre, fût en briques, collier, tête évasée, couronne
+crénelée. Les assises acquises sont en couleur, l'assise en cours est grise et se remplit d'or
+selon l'avancement, les suivantes sont à peine esquissées. Seule personnalisation : la couleur
+des briques (champ `tower_color` du foyer, onglet Foyer), brique rouge par défaut parmi dix
+teintes. Le niveau monte quand on valide des objectifs, et
 redescend quand des stocks périment, qu'une compétence ou un équipement n'est pas revalidé,
 qu'on décoche un objectif ou que le foyer s'agrandit.
 
@@ -27,7 +23,7 @@ qu'on décoche un objectif ou que le foyer s'agrandit.
 | Sujet | Décision |
 |---|---|
 | Backend | Python 3.13, FastAPI, SQLModel, SQLite (`data/shelterkwak.db`), géré avec `uv` |
-| Front-end | React + TypeScript + Vite, colonne dessinée en SVG |
+| Front-end | React + TypeScript + Vite, tour dessinée en SVG |
 | Utilisateurs | Une instance = un foyer, plusieurs membres décrits ; pas d'authentification en v1 |
 | Interview | Arbre de questions local, déterministe, décrit en YAML ; pas de LLM en v1 |
 | Catalogue | Axes, niveaux, objectifs, besoins et interview en YAML versionnés dans `catalog/` |
@@ -39,7 +35,7 @@ qu'on décoche un objectif ou que le foyer s'agrandit.
 
 | N | Nom | Sens |
 |---|---|---|
-| 0 | Débutant | Point de départ, sans tambour : premiers réflexes et premières réserves à mettre en place |
+| 0 | Débutant | Point de départ, sans assise : premiers réflexes et premières réserves à mettre en place |
 | 1 | Initié | Le strict minimum pour passer quelques heures de coupure, mais dépend encore des flux quotidiens |
 | 2 | Éveillé | Connaît ses risques, a ses papiers, ses contacts et un plan de base |
 | 3 | Paré | Tient 3 jours sans eau courante, électricité ni ravitaillement |
@@ -113,14 +109,14 @@ Un objectif appartient à un axe et à un niveau. Champs :
 
 `na` (non applicable au foyer), `todo`, `done`, `expiring` (expire dans les 30 jours,
 encore valide), `grace` (en sursis : expirée depuis moins de 30 jours, compte encore mais
-fissure le tambour), `expired` (sursis dépassé), et pour les stocks `done`/`todo` calculés en
+fissure l'assise), `expired` (sursis dépassé), et pour les stocks `done`/`todo` calculés en
 temps réel.
 
 ### Régression (ce qui fait baisser le niveau)
 
 1. **Péremption des stocks** : un article périmé ne compte plus dans l'autonomie.
 2. **Revalidation périodique** : une validation plus vieille que `revalidate_days` (ou dont
-   l'échéance saisonnière est passée) entre en **sursis** pendant 30 jours : le tambour est
+   l'échéance saisonnière est passée) entre en **sursis** pendant 30 jours : l'assise est
    fissuré mais reste bâti. Le niveau ne baisse qu'à la fin du sursis. Les stocks périmés,
    eux, cessent de compter immédiatement.
 3. **Compétences** : les `skill` ont une `revalidate_days` ; non pratiquées, elles expirent.
@@ -171,7 +167,7 @@ Articles périmant sous 30 jours signalés.
 ## 8. Interview d'inscription
 
 Assistant en 4 étapes : foyer → contexte actuel et cible → questionnaire adaptatif →
-résultat (niveau initial, colonne, recommandations).
+résultat (niveau initial, tour, recommandations).
 
 Le questionnaire (`catalog/interview.yaml`) est une liste ordonnée de questions de type
 `single`, `multi`, `boolean` ou `number`, avec `show_if` sur les réponses précédentes.
@@ -206,14 +202,11 @@ n'est pas un onglet : un bouton rouge toujours visible dans l'en-tête. Changer 
 haut de page.
 
 1. **Onboarding** (si aucun foyer).
-2. **Monument** (accueil, `/`) : le monument SVG de 9 paliers en grand, dans une scène teintée
-   selon le monument (acquis en couleur, en cours en gris avec barre de progression, à venir en
-   gris clair ; fissure sur un palier acquis contenant une validation expirée), niveau et barre
-   vers le palier suivant ; puis « Prochaine étape » (3 actions), alertes, autonomie, checklist
-   complète et niveau par axe repliables. Animations d'ambiance propres à chaque monument (GSAP,
-   `frontend/src/lib/animations.ts`) : décor vivant, palier en cours qui pulse, palier tout juste
-   acquis qui se colore avec un éclat. Coupées si l'appareil demande moins d'animations ou via
-   l'interrupteur de l'onglet Foyer (réglage propre à l'appareil, non synchronisé).
+2. **Tour** (accueil, `/`) : la tour SVG de 9 assises en grand (acquises en couleur, en cours en
+   gris avec remplissage d'or, à venir esquissées ; fissure sur une assise acquise contenant une
+   validation en sursis ; anneau doré face au palier visé), niveau et barre vers le palier
+   suivant ; puis « Prochaine étape » (3 actions), alertes, autonomie, checklist complète et
+   niveau par axe repliables. Toucher une assise ouvre les objectifs de son palier.
 3. **Objectifs** : filtres par niveau / axe / statut, cocher, décocher, revalider.
 4. **Inventaire** (`/inventaire`), deux sous-onglets :
    - **Objets** : cartes par catégorie (`catalog/items.yaml`), grisées tant que le foyer ne les a
@@ -247,7 +240,7 @@ haut de page.
    retiré. Un talent retiré du catalogue (`retired`) quitte la grille mais reste affiché s'il est
    coché. Le titre de la spécialité dépend du rang le plus haut atteint.
 6. **Parcours** (`/historique`) : courbe du niveau et journal.
-7. **Foyer** : membres, monument, contexte actuel et cible, objectifs déclarés, synchronisation.
+7. **Foyer** : membres, couleur de la tour, contexte actuel et cible, objectifs déclarés, synchronisation.
 8. **Crise** (`/crise`, bouton de l'en-tête) : écran du jour J, hors ligne et imprimable, pensé
    pour une personne sous stress. Dans l'ordre : boutons d'appel (15, 112, 18, 17, SMS 114) et
    rappel de respiration ; fiches réflexes repliées, « Premiers secours » puis « Situations »
@@ -269,7 +262,7 @@ retrouver quand le niveau a baissé.
 | GET | `/interview` | Questions de l'interview |
 | GET/PUT | `/household` | Foyer, membres, contextes, objectifs déclarés |
 | POST | `/onboarding` | Crée le foyer à partir des réponses de l'interview |
-| GET | `/dashboard` | Niveau, colonne, niveaux par axe, checklist, alertes |
+| GET | `/dashboard` | Niveau, tour, niveaux par axe, checklist, alertes |
 | GET | `/objectives` | Objectifs avec statut |
 | POST/DELETE | `/objectives/{id}/validation` | Valider / décocher |
 | GET/POST | `/stock` ; PUT/DELETE `/stock/{id}` | Inventaire |

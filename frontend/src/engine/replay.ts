@@ -45,7 +45,8 @@ export interface HouseholdData {
   priority_axes: string[];
   goal_level: number | null;
   goal_horizon_months: number | null;
-  monument?: string; // forme du monument de progression (absent des opérations anciennes)
+  monument?: string; // ancien choix de monument, ignoré depuis la tour unique (gardé dans le journal)
+  tower_color?: string; // couleur des briques de la tour (absent : brique)
 }
 export interface ValidationData {
   objective_id: string;
@@ -394,7 +395,7 @@ function expirations(catalog: Catalog, state: State, after: IsoDate, until: IsoD
     const obj = byId.get(id);
     const expiry = obj ? validationExpiry(obj, on) : null;
     if (obj && expiry) {
-      const d = addDays(expiry, GRACE_DAYS); // le tambour tombe à la fin du sursis
+      const d = addDays(expiry, GRACE_DAYS); // l'assise tombe à la fin du sursis
       if (after < d && d <= until) add(d, `revalidation dépassée « ${obj.title} »`);
     }
   }
