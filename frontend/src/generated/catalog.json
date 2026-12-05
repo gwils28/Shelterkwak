@@ -13741,74 +13741,6 @@
    "opt_in": false
   },
   {
-   "id": "ruban_adhesif",
-   "group": "abri",
-   "name": "Ruban adhésif",
-   "icon": "📦",
-   "kind": "consommable",
-   "basis": "options",
-   "category": null,
-   "description": "Réparer, calfeutrer, étiqueter, fixer une bâche : le ruban toilé (duct tape) répare presque tout, au moins provisoirement.",
-   "caution": "",
-   "proves": [],
-   "objectives": [],
-   "tiers": [
-    {
-     "tier": "rustique",
-     "contents": "Un rouleau de ruban adhésif toilé",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "commun",
-     "contents": "Ruban toilé et ruban de masquage pour étiqueter",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "confirme",
-     "contents": "Deux rouleaux de ruban toilé large et un rouleau de ruban aluminium pour les réparations",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "epique",
-     "contents": "Ruban toilé, ruban américain renforcé, ruban d'étanchéité pour la plomberie et ruban électrique",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "legendaire",
-     "contents": "Assortiment complet (toilé, aluminium, étanchéité, électrique, réparation de bâche), un rouleau plat dans chaque sac",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    }
-   ],
-   "crisis": false,
-   "requires_tags": [],
-   "opt_in": false
-  },
-  {
    "id": "bache",
    "group": "abri",
    "name": "Bâche",
@@ -18891,6 +18823,137 @@
      "price": "10-18 €",
      "market": "france",
      "why": "Le petit outil à ressort le plus diffusé chez les secours, fabriqué aux États-Unis, certifié TÜV, distribué depuis Nantes ; un par place avant sur le pare-soleil, à remplacer après usage ou tous les 5 à 10 ans."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "rustique",
+   "criteria": "Des tournevis à lame acier traitée et pointe usinée qui ne foire pas la vis (fente et Pozidriv, l'empreinte des vis à bois en Europe), une pince universelle forgée d'une marque d'outillage professionnel, garanties et vendues à l'unité pour remplacer une pièce perdue.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Wera",
+     "model": "Kraftform Plus 334/355/6 (05105656001)",
+     "price": "34-40 €",
+     "market": "france",
+     "why": "Quatre fentes et deux Pozidriv (PZ1, PZ2) à pointe Lasertip qui tient dans la vis, poignée Kraftform des artisans, le bon assortiment pour la visserie d'une maison."
+    },
+    {
+     "brand": "Knipex",
+     "model": "Pince universelle 03 06 180 (isolée VDE 1000 V)",
+     "price": "30-40 €",
+     "market": "france",
+     "why": "Pince allemande forgée, tranchants trempés, isolée 1000 V pour le jour où un fil traîne, la référence des électriciens."
+    },
+    {
+     "brand": "Facom",
+     "model": "Protwist ATD.J6PB (6 tournevis fente et Pozidriv)",
+     "price": "35-42 €",
+     "market": "france",
+     "why": "Même composition chez la marque française des garagistes, vendue dans les grandes surfaces de bricolage."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "commun",
+   "criteria": "Une perceuse-visseuse 18 V à moteur sans charbons, mandrin métal de 13 mm, deux batteries de 4 à 5 Ah, dans une gamme professionnelle de batteries qui dure (la même batterie servira à d'autres outils) et dont les pièces restent disponibles.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Makita",
+     "model": "DDF485RTJ (2 batteries BL1850B 5 Ah, chargeur rapide DC18RC, Makpac)",
+     "price": "240-330 €",
+     "market": "france",
+     "why": "Compacte, sans charbons, gamme LXT 18 V qui compte des centaines d'outils, très répandue chez les artisans et les réparateurs."
+    },
+    {
+     "brand": "Bosch Professional",
+     "model": "GSR 18V-55 (06019H5200, 2 batteries 4 Ah, L-BOXX)",
+     "price": "310-420 €",
+     "market": "france",
+     "why": "La gamme bleue Bosch des pros, sans charbons, batteries 18 V compatibles avec toute la gamme Professional."
+    },
+    {
+     "brand": "DeWalt",
+     "model": "DCD800D2 20V MAX XR (2 batteries 2 Ah, chargeur)",
+     "price": "140-240 $",
+     "market": "usa",
+     "why": "Successeur de la DCD791, sans charbons, la plateforme 20V MAX la plus répandue sur les chantiers américains, mais batteries de 2 Ah seulement."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "confirme",
+   "criteria": "Un vérificateur d'absence de tension bipolaire (VAT) conforme à la norme EN 61243-3, qui signale la tension même piles déchargées et qui est classé au moins CAT III pour le tableau de la maison ; un détecteur sans contact ne suffit pas pour couper et toucher.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Fluke",
+     "model": "T110",
+     "price": "150-200 €",
+     "market": "france",
+     "why": "VAT conçu selon EN 61243-3:2014, CAT IV 600 V, IP64, vibreur et charge commutable qui écarte les tensions fantômes, détection garantie même sans piles."
+    },
+    {
+     "brand": "Chauvin Arnoux",
+     "model": "C.A 771 IP2X (P01191771A)",
+     "price": "225-240 €",
+     "market": "france",
+     "why": "VAT d'un fabricant français à IEC 61243-3, CAT IV 1000 V, utilisé par les électriciens et vendu chez les distributeurs pros."
+    },
+    {
+     "brand": "Fluke",
+     "model": "T90",
+     "price": "100-130 €",
+     "market": "france",
+     "why": "Le VAT Fluke d'entrée de gamme, même norme EN 61243-3:2014 et détection sans piles, sans vibreur ni étanchéité IP64, suffit pour un foyer."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "epique",
+   "criteria": "Une tronçonneuse à batterie d'une marque forestière vendue et entretenue par un réseau de revendeurs (pas de vidange, pas de mélange à stocker), guide de 35 à 40 cm, frein de chaîne ; et pas sans les EPI : jambières EN ISO 11393-2 (qui remplace EN 381-5) d'une classe au moins égale à la vitesse de chaîne (classe 2 pour 24 m/s), casque forestier à visière grillagée et protections auditives, gants, et une formation avant tout usage.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Stihl",
+     "model": "MSA 220 C-B en pack (batterie AP 30.0, chargeur AL 301, guide 40 cm)",
+     "price": "800-990 €",
+     "market": "france",
+     "why": "Tronçonneuse à batterie 36 V de la gamme pro AP, chaîne à 24 m/s, 5,6 kg avec batterie, vendue et réparée par les revendeurs Stihl partout en France."
+    },
+    {
+     "brand": "Husqvarna",
+     "model": "440i avec batterie BLi30 (7,7 Ah) et chargeur QC 250",
+     "price": "880-920 €",
+     "market": "europe",
+     "why": "Plateforme 36 V BLi-X de la marque forestière suédoise, batterie de grande capacité, guide jusqu'à 50 cm, kit en vente sur le site belge."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "legendaire",
+   "criteria": "Un établi de menuisier en hêtre massif, plateau épais (80 mm ou plus), presse avant et presse arrière à vis métal, trous de valets, lourd (plus de 100 kg) pour qu'il ne bouge pas ; un meuble qui se transmet, pas un plateau en aggloméré.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Sjöbergs",
+     "model": "Elite 2000",
+     "price": "1 700-1 850 €",
+     "market": "europe",
+     "why": "Établi suédois en hêtre massif, plateau de 85 mm sur 1,80 m, 125 kg, presse avant de 740 mm et quatre valets ronds, la référence des ébénistes amateurs exigeants."
+    },
+    {
+     "brand": "Ulmia",
+     "model": "Hobelbank Modell 3 (plateau 2 000 mm)",
+     "price": "1 650-2 150 €",
+     "market": "europe",
+     "why": "Établi de menuisier allemand fabriqué depuis des générations, à presses à vis, qui se retrouve encore en état sur le marché de l'occasion des décennies plus tard."
     }
    ]
   }

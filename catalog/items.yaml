@@ -1117,20 +1117,6 @@ items:
       - {tier: epique, contents: "Pompe vide-cave sur batterie, bottes et cuissardes"}
       - {tier: legendaire, contents: "Logement adapté : zone refuge à l'étage, prises et tableau électrique surélevés"}
 
-  - id: ruban_adhesif
-    group: abri
-    kind: consommable
-    basis: options
-    name: Ruban adhésif
-    icon: 📦
-    description: "Réparer, calfeutrer, étiqueter, fixer une bâche : le ruban toilé (duct tape) répare presque tout, au moins provisoirement."
-    tiers:
-      - {tier: rustique, contents: "Un rouleau de ruban adhésif toilé"}
-      - {tier: commun, contents: "Ruban toilé et ruban de masquage pour étiqueter"}
-      - {tier: confirme, contents: "Deux rouleaux de ruban toilé large et un rouleau de ruban aluminium pour les réparations"}
-      - {tier: epique, contents: "Ruban toilé, ruban américain renforcé, ruban d'étanchéité pour la plomberie et ruban électrique"}
-      - {tier: legendaire, contents: "Assortiment complet (toilé, aluminium, étanchéité, électrique, réparation de bâche), un rouleau plat dans chaque sac"}
-
   - id: bache
     group: abri
     kind: equipement

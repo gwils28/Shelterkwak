@@ -299,3 +299,6 @@ Voir `docs/conseil/2026-11-11-competences.md`.
   deux moteurs (fixtures régénérées). L'onglet d'accueil s'appelle « Tour ».
 - Parcours de conception (logement en coupe, abri, dôme, forteresse, échelle sobre) dans
   `docs/conseil/2026-12-04-foyer.md`.
+- Carte `ruban_adhesif` retirée (2026-12-05) : redondante avec le `kit_confinement` (ruban large
+  pour calfeutrer) et la `caisse à outils` (ruban toilé pour réparer). Une déclaration déjà au
+  journal reste et n'est plus lue.
