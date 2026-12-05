@@ -47,6 +47,7 @@ export interface HouseholdData {
   goal_horizon_months: number | null;
   monument?: string; // ancien choix de monument, ignoré depuis la tour unique (gardé dans le journal)
   tower_color?: string; // couleur des briques de la tour (absent : brique)
+  show_defense_gear?: boolean; // inventaire : montrer les cartes cachées du groupe « Défense et sécurité »
 }
 export interface ValidationData {
   objective_id: string;

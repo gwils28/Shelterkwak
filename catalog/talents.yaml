@@ -25,7 +25,7 @@
 
 ranks: [Novice, Apprenti, Compagnon, Expert, Maître]
 
-# domains : les onglets de l'onglet Compétences, trois spécialités chacun, dans l'ordre d'affichage.
+# domains : les onglets de l'onglet Compétences, trois ou quatre spécialités chacun, dans l'ordre d'affichage.
 #   Un domaine ne fait que regrouper : arbres, rangs, titres et prérequis restent ceux des spécialités.
 #   Le premier domaine s'ouvre par défaut. Pas de titre de domaine : il pousserait à cocher les cases
 #   faciles avant les gestes vitaux. Voir docs/conseil/2026-11-26-domaines.md.
@@ -33,8 +33,8 @@ domains:
   - id: proteger
     name: Protéger
     icon: ⛑️
-    description: "Garder les gens en vie : les gestes qui sauvent, le corps qui tient l'effort, se mettre à l'abri du danger."
-    specialties: [soin, physique, protecteur]
+    description: "Garder les gens en vie : les gestes qui sauvent, le corps qui tient l'effort, se mettre à l'abri du danger et s'en défendre."
+    specialties: [soin, physique, protecteur, combattant]
 
   - id: tenir
     name: Tenir
@@ -90,6 +90,13 @@ specialties:
     description: "Éviter, dissuader, se mettre à l'abri, et ne se défendre que dans le cadre de la loi : protéger les siens sans se mettre en faute."
     branches: [Évitement, Domicile, Cadre et entraînement, Route]
     titles: [Vigilant, Veilleur, Garde, Protecteur, Bouclier du foyer]
+
+  - id: combattant
+    name: Sports de combat
+    icon: 🥊
+    description: "Savoir frapper, saisir et se relever pour s'ouvrir la fuite quand l'évitement a échoué. Ça s'apprend en club, avec un entraîneur, des protections et un partenaire."
+    branches: [Pieds-poings, Corps à corps et sol, Self-défense réaliste]
+    titles: [Débutant, Pratiquant, Combattant, Aguerri, Roc]
 
   - id: rassembleur
     name: Rassembleur
@@ -1039,6 +1046,149 @@ talents:
     criteria: "Ceinture détachée, vitre ouverte tout de suite (sinon briser la vitre trempée repérée, dans un coin), enfants détachés du plus grand au plus petit et poussés dehors par la vitre, puis sortir. Ne jamais attendre que l'habitacle se remplisse, pas de téléphone avant d'être dehors, 112 une fois sorti. Dehors : rejoindre la rive si elle est proche et l'eau calme, sinon rester sur le toit ; jamais nager dans le courant. Exercice à sec dans sa voiture : marquage de chaque vitre lu, brise-vitre atteint ceinture bouclée, harnais du siège auto détaché les yeux fermés."
     refresh_days: 365
     proves: [mobilite.voiture_eau]
+
+  # ======================================================================
+  # Sports de combat
+  # ======================================================================
+  - id: combattant.garde
+    specialty: combattant
+    name: Garde et distance
+    icon: 🧍
+    row: 1
+    col: 1
+    description: "Tout part de la garde : protégé, en équilibre, à la bonne distance."
+    criteria: "Garde haute (mains au visage, coudes serrés, menton rentré), pieds décalés à largeur d'épaules, avancer, reculer et tourner sans croiser les pieds ni perdre l'équilibre ; tenir la distance hors de portée de l'autre. Appris en club."
+
+  - id: combattant.directs
+    specialty: combattant
+    name: Jab et direct
+    icon: 👊
+    row: 2
+    col: 1
+    description: "Les deux coups les plus rapides et les plus sûrs, ceux de la boxe anglaise."
+    criteria: "Jab du bras avant et direct du bras arrière, poing fermé, poignet aligné, frappe avec les deux premières phalanges, hanche et épaule qui tournent, main qui revient à la garde ; enchaînement jab-direct-recul propre sur pattes d'ours ou sac, en séances de boxe anglaise, kick-boxing ou boxe française."
+    requires: [combattant.garde]
+    objectives: [defense.sport_frappe]
+
+  - id: combattant.enchainements
+    specialty: combattant
+    name: Crochets, uppercuts, esquives
+    icon: 🔄
+    row: 3
+    col: 1
+    description: "Frapper à courte distance et ne pas rester dans l'axe."
+    criteria: "Crochets et uppercuts des deux bras, enchaînements de trois ou quatre coups, esquive rotative, retrait du buste et parade, toujours en revenant en garde ; travaillés en assauts légers avec un partenaire, gants et protège-dents."
+    requires: [combattant.directs]
+    objectives: [defense.sport_frappe]
+
+  - id: combattant.genoux_coudes
+    specialty: combattant
+    name: Pieds, genoux et coudes
+    icon: 🦵
+    row: 4
+    col: 1
+    description: "Au corps à corps, les armes naturelles les plus fortes sont les genoux et les coudes (muay thaï)."
+    criteria: "Coup de pied bas à la cuisse et coup de pied de face pour repousser, frappes de genou et de coude courtes en clinch, sans perdre l'équilibre ; appris en kick-boxing, muay thaï ou boxe française, travaillés au sac et aux paos."
+    requires: [combattant.enchainements]
+    objectives: [defense.sport_frappe]
+    refresh_days: 365
+
+  - id: combattant.chutes
+    specialty: combattant
+    name: Chuter sans se blesser
+    icon: 🤸
+    row: 1
+    col: 2
+    description: "On finit souvent par terre : savoir tomber évite la tête qui cogne."
+    criteria: "Chutes arrière, latérale et avant (brise-chute) maîtrisées sur tapis, tête protégée, et se relever aussitôt ; appris en judo, lutte, jiu-jitsu ou aïkido."
+
+  - id: combattant.saisies
+    specialty: combattant
+    name: Saisies et dégagements
+    icon: ✋
+    row: 2
+    col: 2
+    description: "Casser une prise avant qu'elle ne devienne un contrôle."
+    criteria: "Se dégager d'une saisie de poignet, de col ou de vêtement, entrer en clinch, contrôler la tête et les bras de l'autre, le repousser pour reprendre la distance ; travaillés avec un partenaire qui résiste."
+    requires: [combattant.chutes]
+    objectives: [defense.sport_prehension]
+
+  - id: combattant.projection
+    specialty: combattant
+    name: Projeter et rester debout
+    icon: 🌀
+    row: 3
+    col: 2
+    description: "Rester debout est la priorité : au sol, on ne fuit plus."
+    criteria: "Défendre une amenée au sol (sprawl, hanches en arrière, appuis), et réussir une projection de base (fauchage extérieur, saisie aux jambes) en restant debout soi-même ; en judo, lutte, sambo ou jiu-jitsu."
+    requires: [combattant.saisies]
+    objectives: [defense.sport_prehension]
+
+  - id: combattant.sol
+    specialty: combattant
+    name: Se défendre au sol et se relever
+    icon: 🧗
+    row: 4
+    col: 2
+    description: "Au sol, l'objectif n'est pas de gagner mais de se relever."
+    criteria: "Garde au sol (pieds entre soi et l'autre), pont et crevette pour sortir de dessous, se protéger la tête, puis se relever en garde sans tourner le dos (relevé technique) ; pratiqués en jiu-jitsu brésilien, judo, lutte ou grappling, en randori."
+    requires: [combattant.projection]
+    objectives: [defense.sport_prehension]
+    refresh_days: 365
+
+  - id: combattant.posture
+    specialty: combattant
+    name: Mains ouvertes et voix
+    icon: 🗣️
+    row: 1
+    col: 3
+    description: "Avant le premier coup : une barrière, une voix, une distance."
+    criteria: "Posture de barrière (mains ouvertes à hauteur du visage, comme pour calmer, prêtes à protéger ou frapper), voix forte qui fixe la limite (« Recule ! ») et attire les témoins, épaules de biais, une issue repérée."
+
+  - id: combattant.frapper_fuir
+    specialty: combattant
+    name: Frapper pour fuir
+    icon: ⚡
+    row: 2
+    col: 3
+    description: "Quand l'attaque est là, frapper vite et fort pour créer l'ouverture, puis partir."
+    criteria: "Frappes simples qui marchent sous le stress, apprises en krav maga ou en self-défense : paume au visage, coup de genou ou de pied aux parties génitales, coup de pied au genou, frappe aux yeux, au nez ou à la gorge ; frapper en rafale tant que la menace dure, puis fuir et alerter, sans rester au contact. Travaillé au bouclier de frappe avec un instructeur."
+    requires: [combattant.posture]
+    objectives: [defense.initiation, defense.pratique]
+
+  - id: combattant.etranglements
+    specialty: combattant
+    name: Étranglements et plaquages
+    icon: 🧱
+    row: 3
+    col: 3
+    description: "Les attaques qui tuent le plus vite : l'air coupé, la tête contre un mur."
+    criteria: "Se dégager d'un étranglement de face, de dos et contre un mur, d'une saisie de cheveux, d'une ceinture par l'arrière, en protégeant d'abord la respiration puis en contre-attaquant pour se libérer ; travaillé avec un partenaire, à vitesse croissante."
+    requires: [combattant.frapper_fuir]
+    objectives: [defense.initiation, defense.pratique]
+
+  - id: combattant.arme_blanche
+    specialty: combattant
+    name: Face à une arme
+    icon: 🔪
+    row: 4
+    col: 3
+    description: "Face à un couteau, on fuit, on met un obstacle, et on ne contrôle le bras armé qu'en dernier recours."
+    criteria: "Reconnaître une arme cachée (main invisible, geste vers la ceinture), fuir ou mettre un obstacle (chaise, sac, table, veste enroulée sur l'avant-bras), et seulement si on est coincé : contrôler le bras armé à deux mains et frapper pour se libérer. Appris avec un couteau d'entraînement factice et un instructeur."
+    requires: [combattant.etranglements]
+    objectives: [defense.pratique]
+    refresh_days: 365
+
+  - id: combattant.maitre
+    specialty: combattant
+    name: Combat sous stress
+    icon: 🥇
+    row: 5
+    col: 2
+    description: "Ce qu'on n'a jamais fait fatigué, essoufflé et bousculé ne sortira pas le jour venu."
+    criteria: "Sparring régulier à intensité contrôlée (gants, protège-dents, coquille, entraîneur présent) : tenir trois reprises de trois minutes, encaisser sans fermer les yeux, garder la garde et enchaîner quand on est fatigué, se relever après une chute ; une compétition, un passage de grade ou un stage de mise en situation sous stress suivi."
+    requires: [combattant.genoux_coudes, combattant.sol, combattant.arme_blanche]
+    proves: [defense.sparring]
 
   # ======================================================================
   # Rassembleur

@@ -71,6 +71,18 @@ export function HouseholdPage() {
       </section>
 
       <section className="panel">
+        <h2>Inventaire</h2>
+        <label className={`option${form.show_defense_gear ? " checked" : ""}`}>
+          <input id="household-defense-gear" type="checkbox" checked={!!form.show_defense_gear} onChange={(e) => set({ show_defense_gear: e.target.checked })} />
+          Afficher les cartes cachées de « Défense et sécurité »
+        </label>
+        <p className="hint">
+          Bombe lacrymogène, bâton, couteau-poignard, arme contondante, armes à feu et équipement de sports de combat. Elles s'affichent
+          sans compter dans l'avancement du foyer.
+        </p>
+      </section>
+
+      <section className="panel">
         <h2>Lieu de vie</h2>
         <div className="row">
           <label className="field">

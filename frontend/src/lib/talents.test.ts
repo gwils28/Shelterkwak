@@ -8,7 +8,7 @@ const talent = (id: string) => CATALOG.talents.find((t) => t.id === id)!;
 const soin = CATALOG.specialties.find((s) => s.id === "soin")!;
 
 describe("domaines", () => {
-  it("regroupe les neuf arbres en trois domaines, Protéger en premier", () => {
+  it("regroupe les arbres en trois domaines, Protéger en premier", () => {
     const domains = buildDomains(CATALOG, buildTrees(CATALOG, owned()));
     expect(domains.map((d) => d.domain.id)).toEqual(["proteger", "tenir", "organiser"]);
     expect(domains.flatMap((d) => d.trees.map((t) => t.specialty.id)).sort()).toEqual(CATALOG.specialties.map((s) => s.id).sort());

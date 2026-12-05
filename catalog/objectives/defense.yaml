@@ -71,6 +71,32 @@ objectives:
     title: Un adulte entretient des gestes de self-défense adaptés au moins deux fois par an, ou un autre adulte du foyer le fait
     revalidate_days: 365
 
+  # Sports de combat : facultatifs (bonus), ils ne bloquent aucun palier. Arbre « Sports de combat » des Compétences.
+  - id: defense.sport_frappe
+    level: 6
+    kind: skill
+    required: false
+    title: "Un adulte pratique un sport de frappe en club (boxe anglaise, kick-boxing, muay thaï, boxe française) : garde, directs, crochets, coups de pied bas, genoux et coudes"
+    revalidate_days: 365
+    excludes_tags: [mobilite_reduite, grossesse]
+    why: "Frapper juste et fort, sans se blesser la main, ne s'improvise pas : un an de club donne des réflexes qu'aucun stage ne remplace."
+  - id: defense.sport_prehension
+    level: 6
+    kind: skill
+    required: false
+    title: "Un adulte pratique un sport de préhension en club (judo, lutte, jiu-jitsu brésilien, sambo) : chuter, se dégager, rester debout, se relever du sol"
+    revalidate_days: 365
+    excludes_tags: [mobilite_reduite, grossesse]
+    why: "La plupart des bagarres finissent au corps à corps ou au sol ; savoir tomber et se relever compte plus que bien frapper."
+  - id: defense.sparring
+    level: 8
+    kind: skill
+    required: false
+    title: "Un adulte fait du sparring régulier à intensité contrôlée (gants, protège-dents, entraîneur) : encaisser, garder sa garde fatigué, enchaîner et se relever"
+    revalidate_days: 365
+    excludes_tags: [mobilite_reduite, grossesse]
+    why: "Le stress d'un vrai échange fait oublier tout ce qui n'a été travaillé qu'à vide."
+
   - id: defense.exercice_intrusion
     level: 5
     title: "Exercice d'intrusion répété en famille, en jeu de rôle de jour avec les enfants : chacun sait où aller, qui appelle, qui allume et ferme"

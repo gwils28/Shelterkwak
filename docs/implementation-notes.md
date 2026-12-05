@@ -302,3 +302,16 @@ Voir `docs/conseil/2026-11-11-competences.md`.
 - Carte `ruban_adhesif` retirée (2026-12-05) : redondante avec le `kit_confinement` (ruban large
   pour calfeutrer) et la `caisse à outils` (ruban toilé pour réparer). Une déclaration déjà au
   journal reste et n'est plus lue.
+
+## Sports de combat et cartes de défense visibles (2026-12-05)
+- Arbre de talents `combattant` (« Sports de combat »), quatrième spécialité du domaine Protéger,
+  trois branches : pieds-poings (boxe anglaise, kick-boxing, muay thaï), corps à corps et sol (judo,
+  lutte, jiu-jitsu), self-défense réaliste (krav maga : frapper pour fuir, étranglements, arme
+  blanche). Le maître (`combattant.maitre`, combat sous stress) prouve `defense.sparring`.
+- Objectifs `defense.sport_frappe`, `defense.sport_prehension` (palier 6) et `defense.sparring`
+  (palier 8) : facultatifs (bonus), ils ne bloquent aucun palier et ne changent aucun niveau.
+- Carte `equipement_combat` (opt_in, groupe defense) : une compétence ne se prouve pas par un objet,
+  la carte n'est donc liée à aucun objectif.
+- Champ `show_defense_gear` du foyer, lu par le front seulement (comme `tower_color`) : l'inventaire
+  affiche alors toutes les cartes du groupe `defense`, sans les compter dans l'avancement ni dans
+  les prochains achats.
