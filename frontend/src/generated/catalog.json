@@ -9319,7 +9319,14 @@
     "Elle ne peut ni parler, ni tousser, ni respirer : jusqu'à 5 claques vigoureuses dans le dos, penchée en avant.",
     "Sans effet : jusqu'à 5 compressions abdominales (poing au creux de l'estomac, tirer vers soi et vers le haut). Alterner.",
     {
-     "text": "Bébé : à plat ventre sur l'avant-bras, 5 claques dans le dos, puis 5 compressions de la poitrine à deux doigts.",
+     "text": "Jeune enfant (tient sur la cuisse) : l'allonger sur la cuisse, visage vers le bas, 1 à 5 claques entre les omoplates. Sans effet : à genoux derrière lui, 1 à 5 compressions abdominales, poing juste au-dessus du nombril. Alterner.",
+     "tags_any": [
+      "bebe",
+      "enfants"
+     ]
+    },
+    {
+     "text": "Nourrisson (tient sur l'avant-bras) : à plat ventre sur l'avant-bras, tête plus basse que le thorax, 1 à 5 claques entre les omoplates. Sans effet : sur le dos, sur les cuisses, tête basse, mains autour du thorax, 1 à 5 compressions au centre de la poitrine avec les deux pouces superposés. Jamais sur le ventre. Alterner.",
      "tags_any": [
       "bebe"
      ]
