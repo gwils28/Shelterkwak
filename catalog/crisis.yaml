@@ -240,8 +240,11 @@ scenarios:
     group: secours
     steps:
       - "Ne répond pas et ne respire pas (ou respire anormalement) : appeler le 15 ou le 112, haut-parleur activé."
-      - "Masser tout de suite : talon de la main au centre de la poitrine, bras tendus, enfoncer de 5 à 6 cm, 100 à 120 fois par minute."
+      - "Masser tout de suite (adulte) : talon de la main au centre de la poitrine, bras tendus, enfoncer de 5 à 6 cm, 100 à 120 fois par minute."
+      - {text: "Enfant : talon d'une seule main au centre de la poitrine, enfoncer d'un tiers du thorax (environ 5 cm), même rythme. 15 compressions, puis 2 insufflations : tête basculée en arrière, menton élevé, nez pincé, souffler jusqu'à voir la poitrine se soulever. Répéter.", tags_any: [bebe, enfants]}
+      - {text: "Nourrisson (tient sur l'avant-bras) : mains autour du thorax, deux pouces superposés au centre de la poitrine, enfoncer d'un tiers (environ 4 cm), même rythme. 15 compressions, puis 2 insufflations douces : tête droite sans la basculer, menton élevé, bouche sur la bouche et le nez du bébé. Répéter.", tags_any: [bebe]}
       - "Faire chercher un défibrillateur et l'utiliser dès qu'il arrive : il guide à la voix."
+      - {text: "Défibrillateur chez l'enfant ou le nourrisson : électrodes enfant si possible ; sinon électrodes adulte, une au milieu de la poitrine, l'autre au milieu du dos.", tags_any: [bebe, enfants]}
       - "Ne pas s'arrêter avant le relais des secours ou le retour d'une respiration normale."
   - id: hemorragie
     name: Hémorragie
