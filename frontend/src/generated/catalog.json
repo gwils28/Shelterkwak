@@ -19384,6 +19384,158 @@
      "why": "Tatami de judo à grandes dalles de 2 m², moins de joints qui s'écartent sous les chutes."
     }
    ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "rustique",
+   "criteria": "Un guide publié par une autorité publique, daté, imprimé et rangé avec le kit : consignes par risque, kit de 72 heures, numéros d'urgence ; le compléter avec le document d'information de la commune (DICRIM).",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "SGDSN (gouvernement français)",
+     "model": "Tous responsables : face aux risques, agissons (novembre 2025, version pour impression)",
+     "price": "gratuit (PDF)",
+     "market": "france",
+     "why": "Le guide officiel français : kit de 72 heures, réflexes en cas d'alerte et engagement local, avec un fichier prévu pour l'impression."
+    },
+    {
+     "brand": "OFAE (Confédération suisse)",
+     "model": "Des provisions... providentielles (édition 2025)",
+     "price": "gratuit (PDF)",
+     "market": "europe",
+     "why": "Complète le guide français sur les réserves, avec une bonne semaine de provisions par foyer ; ignorer les numéros et consignes d'alerte suisses."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "commun",
+   "criteria": "Un manuel conforme aux références techniques nationales PSC de juillet 2026, avec les gestes du nourrisson et de l'enfant ; écarter les manuels PSC1. Un livre ne remplace pas la formation PSC.",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Sécurité civile (ministère de l'Intérieur)",
+     "model": "Références techniques nationales Premiers secours citoyen (juillet 2026, 50 pages)",
+     "price": "gratuit (PDF)",
+     "market": "france",
+     "why": "Seul texte trouvé à jour des gestes de 2026 pour le nourrisson et l'enfant ; écrit pour les formateurs, à imprimer et relier."
+    },
+    {
+     "brand": "Icone Graphic",
+     "model": "Premiers Secours Citoyen PSC, aide-mémoire illustré du citoyen sauveteur (Bruno Vanehuin, 2025)",
+     "price": "9,90 €",
+     "market": "france",
+     "why": "Plus lisible et illustré, mais antérieur à juillet 2026 : suivre le texte officiel pour l'enfant et le nourrisson, ou attendre la prochaine édition."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "confirme",
+   "criteria": "Un livre solide par thème, lu et essayé avant d'en avoir besoin. L'objectif se valide avec trois thèmes : secourisme (les références PSC imprimées suffisent), réparations et jardinage ; les conserves complètent le palier. Conserves de légumes, viandes et poissons : seulement à l'autoclave (au moins 116 °C) avec un barème validé, jamais à l'eau bouillante ni à l'autocuiseur de cuisine (botulisme).",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Que Choisir",
+     "model": "Guide pour tout réparer dans sa maison (2026)",
+     "price": "32 €",
+     "market": "france",
+     "why": "Réparations : le livre à acheter si on n'en prend qu'un, utile tout de suite en appartement comme en maison (électricité, plomberie, chauffage, serrurerie, toiture pas à pas)."
+    },
+    {
+     "brand": "Terre vivante",
+     "model": "Le guide Terre vivante du potager bio (Christian Boué et Jean-Paul Thorez, 2026)",
+     "price": "35 €",
+     "market": "france",
+     "why": "Jardinage : près de cent légumes, aromatiques et petits fruits, de la culture à la production de graines."
+    },
+    {
+     "brand": "Éditions du Chemin des Crêtes",
+     "model": "Guide des premiers secours en plein air et milieu isolé (Dr Baptiste Verhamme, 2e édition, 2025)",
+     "price": "29,90 €",
+     "market": "france",
+     "why": "Secourisme : par un médecin urgentiste, pour les cas où les secours tardent ; pour l'enfant, suivre les références PSC de 2026."
+    },
+    {
+     "brand": "Educagri",
+     "model": "La stérilisation : conduite d'un autoclave pour des conserves de qualité (Christophe Picard, 2020)",
+     "price": "19 €",
+     "market": "france",
+     "why": "Conserves : le manuel de l'enseignement agricole sur l'autoclave, les barèmes et les contrôles ; ce n'est pas un livre de recettes."
+    },
+    {
+     "brand": "USDA (Purdue Extension)",
+     "model": "Complete Guide to Home Canning (2015, en anglais)",
+     "price": "25 $ (PDF gratuit)",
+     "market": "usa",
+     "why": "Conserves : recettes et durées validées pour l'autoclave domestique, sans équivalent français trouvé ; à suivre à la lettre, avec les bocaux indiqués."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "epique",
+   "criteria": "Un livre par thème, d'auteurs botanistes, pharmaciens ou praticiens reconnus, avec les confusions toxiques traitées. Ne rien manger ni infuser sans identification certaine, apprise sur le terrain ; aucune plante médicinale à un jeune enfant sans avis médical.",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Delachaux et Niestlé",
+     "model": "Plantes sauvages comestibles et toxiques (François Couplan et Eva Styner, 2020)",
+     "price": "39 €",
+     "market": "france",
+     "why": "Plantes comestibles : 200 comestibles et 80 toxiques dans le même guide, avec des tableaux comparatifs contre les confusions."
+    },
+    {
+     "brand": "Belin",
+     "model": "Guide des plantes médicinales sauvages (Michel Botineau et Guillaume Eyssartier, 2e édition, 2025)",
+     "price": "19,90 €",
+     "market": "france",
+     "why": "Plantes médicinales : indications, doses et risques de confusion, par un professeur de botanique docteur en sciences pharmaceutiques."
+    },
+    {
+     "brand": "Terre vivante",
+     "model": "Petit élevage familial bio (Anne Denis, 2018)",
+     "price": "25 €",
+     "market": "france",
+     "why": "Élevage : de la poule à la vache, abris, clôtures, alimentation et soins courants, par une éleveuse ; règles sanitaires à revérifier."
+    },
+    {
+     "brand": "Dunod",
+     "model": "L'automobile pour tous : entretien et dépannage pas à pas (Bruno Collomb, 2020)",
+     "price": "25,70 €",
+     "market": "france",
+     "why": "Mécanique : 51 opérations courantes en fiches illustrées, à compléter par la revue technique de sa propre voiture."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "legendaire",
+   "criteria": "Des fiches courtes, datées et sourcées, plastifiées en 125 microns avec un bord soudé tout autour, préparées avant la coupure de courant ; un cahier de prêt pour les livres, et des fiches de secours refaites à chaque nouvelle version officielle.",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Fellowes et Leitz",
+     "model": "Plastifieuse Saturn 3i A3 et 100 pochettes A4 de 125 microns",
+     "price": "160-190 €",
+     "market": "france",
+     "why": "Plastifie jusqu'au format A3, donc aussi les plans du quartier et les affiches de consignes."
+    },
+    {
+     "brand": "Sécurité civile (ministère de l'Intérieur)",
+     "model": "Références techniques nationales Gestes qui sauvent (juillet 2026, 40 pages)",
+     "price": "gratuit (PDF)",
+     "market": "france",
+     "why": "La source à jour des fiches à plastifier pour les voisins : hémorragie, étouffement, arrêt cardiaque, perte de connaissance."
+    },
+    {
+     "brand": "Marabout",
+     "model": "Le grand guide Marabout de l'autosuffisance (John Seymour, 2024)",
+     "price": "35 €",
+     "market": "france",
+     "why": "Le classique à faire circuler : potager, élevage, bois, fromage ; ne pas s'en servir pour les durées de stérilisation des conserves."
+    }
+   ]
   }
  ],
  "talent_ranks": [

@@ -165,7 +165,7 @@ déploiement sur Raspberry Pi.
 
 ## Repères d'achat et revue du marché (2026-11-09)
 - **Catalogue** : `catalog/references.yaml`, une entrée par carte et palier : critères durables,
-  2 ou 3 modèles (marque, modèle, fourchette de prix, `market` france/europe/usa, pourquoi), date
+  2 à 5 modèles (au-delà de 3 : un par thème, comme les livres) (marque, modèle, fourchette de prix, `market` france/europe/usa, pourquoi), date
   `checked`. Le premier modèle est le « choix du Fourrier » (qualité d'abord, prix secondaire). Fichier séparé
   d'`items.yaml` : le marché vieillit plus vite que les paliers. Pas d'URL de boutique (liens
   cassants, app hors ligne) ; les sources sont dans `docs/marche/AAAA-MM-JJ.md`.
