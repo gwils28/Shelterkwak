@@ -5,7 +5,7 @@ import { actions } from "../store/hooks";
 const GROUPS: { kinds: ChecklistKind[]; title: string; tone: string }[] = [
   { kinds: ["revalidate"], title: "À revalider", tone: "warn" },
   { kinds: ["stock_expired", "stock_expiring"], title: "Stocks à renouveler", tone: "warn" },
-  { kinds: ["blocking"], title: "Pour poser le prochain tambour", tone: "main" },
+  { kinds: ["blocking"], title: "Pour poser la prochaine assise", tone: "main" },
   { kinds: ["optional"], title: "Bonus recommandés", tone: "soft" },
   { kinds: ["prepare"], title: "Préparer ton futur lieu de vie", tone: "soft" },
 ];
@@ -20,7 +20,7 @@ interface Props {
 export function Checklist({ items, axes, nextLevelName, limit = 8 }: Props) {
   const axisById = Object.fromEntries(axes.map((a) => [a.id, a]));
 
-  if (items.length === 0) return <p className="empty">Rien à faire pour l'instant : la colonne est solide.</p>;
+  if (items.length === 0) return <p className="empty">Rien à faire pour l'instant : la tour est solide.</p>;
 
   return (
     <div className="checklist">

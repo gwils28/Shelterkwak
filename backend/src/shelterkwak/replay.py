@@ -353,7 +353,7 @@ def _expirations(catalog: Catalog, state: State, after: date, until: date) -> li
         obj = by_id.get(oid)
         expiry = eng.validation_expiry(obj, on) if obj else None
         if obj and expiry:
-            d = expiry + timedelta(days=eng.GRACE_DAYS)  # le tambour tombe à la fin du sursis
+            d = expiry + timedelta(days=eng.GRACE_DAYS)  # l'assise tombe à la fin du sursis
             if after < d <= until:
                 found.setdefault(d, []).append(f"revalidation dépassée « {obj.title} »")
     for s in state.stock.values():

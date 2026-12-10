@@ -5,7 +5,7 @@ import { addDays, DATE_MAX, type IsoDate } from "./dates";
 import { type Catalog, isAnimal, levelOf, MAX_LEVEL, type Objective, type Status } from "./types";
 
 export const EXPIRY_WARNING_DAYS = 30;
-export const GRACE_DAYS = 30; // une validation expirée fissure le tambour pendant ce délai avant de le faire tomber
+export const GRACE_DAYS = 30; // une validation expirée fissure l'assise pendant ce délai avant de la faire tomber
 const DONE: ReadonlySet<Status> = new Set(["done", "expiring", "grace"]);
 
 export interface Member {
@@ -287,7 +287,7 @@ export function buildChecklist(
   const items: ChecklistItem[] = [];
 
   const revalidations: [Status, string][] = [
-    ["grace", "En sursis : à refaire pour que le tambour ne tombe pas."],
+    ["grace", "En sursis : à refaire pour que l'assise ne tombe pas."],
     ["expired", "Validation expirée : à refaire pour retrouver ton niveau."],
     ["expiring", "Expire bientôt : pense à revalider."],
   ];
@@ -298,7 +298,7 @@ export function buildChecklist(
         const when = !st.expires_on
           ? ""
           : wanted === "grace"
-            ? ` (le tambour tombe le ${addDays(st.expires_on, GRACE_DAYS)})`
+            ? ` (l'assise tombe le ${addDays(st.expires_on, GRACE_DAYS)})`
             : ` (échéance ${st.expires_on})`;
         items.push(item("revalidate", o.title, detail + when, o.id, null, o.axis, o.level));
       }

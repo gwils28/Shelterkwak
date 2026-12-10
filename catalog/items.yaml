@@ -1117,20 +1117,6 @@ items:
       - {tier: epique, contents: "Pompe vide-cave sur batterie, bottes et cuissardes"}
       - {tier: legendaire, contents: "Logement adapté : zone refuge à l'étage, prises et tableau électrique surélevés"}
 
-  - id: ruban_adhesif
-    group: abri
-    kind: consommable
-    basis: options
-    name: Ruban adhésif
-    icon: 📦
-    description: "Réparer, calfeutrer, étiqueter, fixer une bâche : le ruban toilé (duct tape) répare presque tout, au moins provisoirement."
-    tiers:
-      - {tier: rustique, contents: "Un rouleau de ruban adhésif toilé"}
-      - {tier: commun, contents: "Ruban toilé et ruban de masquage pour étiqueter"}
-      - {tier: confirme, contents: "Deux rouleaux de ruban toilé large et un rouleau de ruban aluminium pour les réparations"}
-      - {tier: epique, contents: "Ruban toilé, ruban américain renforcé, ruban d'étanchéité pour la plomberie et ruban électrique"}
-      - {tier: legendaire, contents: "Assortiment complet (toilé, aluminium, étanchéité, électrique, réparation de bâche), un rouleau plat dans chaque sac"}
-
   - id: bache
     group: abri
     kind: equipement
@@ -2072,6 +2058,45 @@ items:
       - {tier: confirme, contents: "Initiation encadrée au bâton de défense : garder la distance, se dégager, ne jamais frapper la tête"}
       - {tier: epique, contents: "Pratique entretenue en club (bâton de défense, canne de combat) au moins deux fois par an"}
       - {tier: legendaire, contents: "Dernier recours seulement : le plan du foyer reste de s'enfermer et d'appeler le 17 sans aller au contact ; règles revues chaque année"}
+
+  - id: equipement_combat
+    group: defense
+    opt_in: true
+    kind: equipement
+    basis: contenu
+    name: Équipement de sports de combat
+    icon: 🥊
+    description: "Pour s'entraîner en club et à la maison sans se blesser : on frappe fort seulement avec des mains bandées et des partenaires protégés."
+    tiers:
+      - tier: rustique
+        contents: "De quoi commencer en club"
+        includes:
+          - "Bandes de boxe (4 m)"
+          - "Protège-dents moulé"
+      - tier: commun
+        contents: "Les gants et les protections"
+        includes:
+          - "Gants de boxe de 14 à 16 oz pour l'entraînement"
+          - "Coquille ou protège-poitrine"
+          - "Corde à sauter"
+      - tier: confirme
+        contents: "Prêt pour le sparring"
+        includes:
+          - "Protège-tibias"
+          - "Casque d'entraînement"
+          - "Kimono ou tenue de grappling pour la préhension"
+      - tier: epique
+        contents: "S'entraîner à la maison"
+        includes:
+          - "Sac de frappe lourd fixé au plafond ou sur pied"
+          - "Pattes d'ours ou paos pour travailler à deux"
+          - "Bouclier de frappe pour les frappes de self-défense"
+      - tier: legendaire
+        contents: "Un coin d'entraînement"
+        includes:
+          - "Tapis de sol pour les chutes et le sol"
+          - "Couteau et bâton d'entraînement factices"
+          - "Matériel pour deux partenaires, pour s'entraîner en famille"
 
   - id: poignard
     group: defense

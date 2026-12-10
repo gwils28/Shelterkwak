@@ -232,7 +232,7 @@ class ItemReference(BaseModel):
     tier: TierId
     criteria: str
     checked: date  # dernière vérification en ligne des modèles et des prix
-    refs: list[PurchaseRef] = Field(min_length=2, max_length=3)
+    refs: list[PurchaseRef] = Field(min_length=2, max_length=5)  # au-delà de 3 : un par thème (livres)
 
 
 class Specialty(BaseModel):

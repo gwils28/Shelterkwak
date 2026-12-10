@@ -1,17 +1,20 @@
-# Notes d'implémentation (v1)
+# Notes d'implémentation
 
-Écarts et choix pris pendant l'implémentation, par rapport à `SPEC.md`.
+Écarts et choix pris pendant l'implémentation, par rapport à `SPEC.md`. Les sections sont datées
+et se lisent dans l'ordre : une section récente peut remplacer une décision plus ancienne (par
+exemple, la tour de la section du 2026-12-05 remplace les monuments). `SPEC.md` décrit l'état
+actuel.
 
 ## Moteur
 - **Niveau 0 « Débutant »** : le niveau 1 a ses propres critères ; un foyer qui ne les valide
-  pas tous est au niveau 0 (socle sans tambour). `levels.yaml` décrit donc les niveaux 0 à 9,
-  mais seuls les niveaux 1 à 9 ont des objectifs et des tambours.
+  pas tous est au niveau 0 (socle sans assise). `levels.yaml` décrit donc les niveaux 0 à 9,
+  mais seuls les niveaux 1 à 9 ont des objectifs et des assises.
 - **Palier sans objectif applicable** : il est considéré comme validé (par ex. certains
   objectifs de niveau 8 ne concernent pas un appartement). Chaque contexte garde au moins un
   objectif requis par palier (`test_every_context_can_reach_top_level_with_objectives`).
-- **Fissure** : la spec parlait d'une validation expirée sur un tambour bâti, ce qui ne peut
-  pas arriver avec des paliers bloquants (le tambour tomberait). La fissure signale donc ce
-  qui *va* faire tomber le tambour : validation ou stock qui expire sous 30 jours, ou bonus
+- **Fissure** : la spec parlait d'une validation expirée sur une assise bâtie, ce qui ne peut
+  pas arriver avec des paliers bloquants (l'assise tomberait). La fissure signale donc ce
+  qui *va* faire tomber l'assise : validation ou stock qui expire sous 30 jours, ou bonus
   expiré.
 - **Stocks** : un objectif `stock` est « à revalider bientôt » quand l'autonomie retombe
   sous le seuil une fois retirés les articles qui périment sous 30 jours.
@@ -34,7 +37,7 @@
   pour un journal lisible et un seul calcul de niveau (la spec prévoyait des opérations
   ordinaires suivies d'un marqueur).
 - **Aperçu avant enregistrement** : l'écran de résultat de l'interview est calculé sans rien
-  écrire ; l'opération est enregistrée au clic sur « Voir ma colonne ».
+  écrire ; l'opération est enregistrée au clic sur « Voir ma tour ».
 - **Section passée sans réponse** : « Suivant » enregistre « rien » pour les questions à choix
   multiples de la section (sinon le bilan des compétences n'était jamais validé).
 - **Date des opérations** : l'historique place une opération au jour de son horodatage UTC ;
@@ -52,7 +55,7 @@ déploiement sur Raspberry Pi.
 
 ## Conseil du 2026-11-06 (voir `docs/conseil/2026-11-06.md`)
 - **Sursis** : `GRACE_DAYS = 30` dans les deux moteurs. Une validation expirée passe en `grace`
-  (compte encore, fissure le tambour) puis en `expired`. Les stocks ne bénéficient pas du sursis.
+  (compte encore, fissure l'assise) puis en `expired`. Les stocks ne bénéficient pas du sursis.
 - **Saisons** : `due_month` est exclusif de `revalidate_days` (vérifié au chargement du catalogue).
 - **Animaux** : un membre est un animal si `member_tags[type] == "animaux"` (`Catalog.is_animal`,
   `isAnimal`). Le type `animal` existant est gardé (« Autre animal ») car il est stocké.
@@ -165,7 +168,7 @@ déploiement sur Raspberry Pi.
 
 ## Repères d'achat et revue du marché (2026-11-09)
 - **Catalogue** : `catalog/references.yaml`, une entrée par carte et palier : critères durables,
-  2 ou 3 modèles (marque, modèle, fourchette de prix, `market` france/europe/usa, pourquoi), date
+  2 à 5 modèles (au-delà de 3 : un par thème, comme les livres) (marque, modèle, fourchette de prix, `market` france/europe/usa, pourquoi), date
   `checked`. Le premier modèle est le « choix du Fourrier » (qualité d'abord, prix secondaire). Fichier séparé
   d'`items.yaml` : le marché vieillit plus vite que les paliers. Pas d'URL de boutique (liens
   cassants, app hors ligne) ; les sources sont dans `docs/marche/AAAA-MM-JJ.md`.
@@ -286,3 +289,37 @@ Voir `docs/conseil/2026-11-11-competences.md`.
 - Fiche de crise `voiture_eau` (tag `vehicule`). Pas d'outil de découpe du verre feuilleté.
   Voir `docs/conseil/2026-12-04-voiture-eau.md`.
 
+
+## La tour remplace les monuments (2026-12-05)
+- Les 21 monuments au choix (colonne, pyramide, tornade…) et leurs animations GSAP sont retirés :
+  ils n'avaient aucun lien entre eux ni avec l'app. Une seule tour d'échecs de 9 assises les
+  remplace (`frontend/src/lib/tower.ts`, `components/Tower.tsx`), sans animation ni décor.
+- Seule personnalisation : la couleur des briques, champ `tower_color` du foyer (dix teintes,
+  `brique` par défaut ou pour une valeur inconnue). Le champ `monument` des opérations déjà
+  écrites reste dans le journal et n'est plus lu. L'interrupteur d'animation (réglage local de
+  l'appareil) disparaît avec elles, comme la dépendance `gsap`.
+- Le vocabulaire suit : « tambour » devient « assise » dans l'interface et dans les messages des
+  deux moteurs (fixtures régénérées). L'onglet d'accueil s'appelle « Tour ».
+- Parcours de conception (logement en coupe, abri, dôme, forteresse, échelle sobre) dans
+  `docs/conseil/2026-12-04-foyer.md`.
+- Carte `ruban_adhesif` retirée (2026-12-05) : redondante avec le `kit_confinement` (ruban large
+  pour calfeutrer) et la `caisse à outils` (ruban toilé pour réparer). Une déclaration déjà au
+  journal reste et n'est plus lue.
+
+## Sports de combat et cartes de défense visibles (2026-12-05)
+- Arbre de talents `combattant` (« Sports de combat »), quatrième spécialité du domaine Protéger,
+  trois branches : pieds-poings (boxe anglaise, kick-boxing, muay thaï), corps à corps et sol (judo,
+  lutte, jiu-jitsu), self-défense réaliste (krav maga : frapper pour fuir, étranglements, arme
+  blanche). Le maître (`combattant.maitre`, combat sous stress) prouve `defense.sparring`.
+- Objectifs `defense.sport_frappe`, `defense.sport_prehension` (palier 6) et `defense.sparring`
+  (palier 8) : facultatifs (bonus), ils ne bloquent aucun palier et ne changent aucun niveau.
+- Carte `equipement_combat` (opt_in, groupe defense) : une compétence ne se prouve pas par un objet,
+  la carte n'est donc liée à aucun objectif.
+- Champ `show_defense_gear` du foyer, lu par le front seulement (comme `tower_color`) : l'inventaire
+  affiche alors toutes les cartes du groupe `defense`, sans les compter dans l'avancement ni dans
+  les prochains achats.
+
+## Scénario de bout en bout sur un serveur jetable (2026-12-10)
+- Sans `BASE_URL`, `frontend/e2e/offline-sync.cjs` démarre le serveur sur un port libre, avec une
+  base SQLite temporaire et sans jeton, puis l'arrête et supprime la base. Il visait le port 8000,
+  où peut tourner un serveur sur une vraie base. Playwright est une dépendance de dev du front.
