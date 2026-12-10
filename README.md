@@ -90,9 +90,11 @@ make generate
 Le catalogue est validé au démarrage (références, niveaux, catégories) et par
 `backend/tests/test_catalog.py` ; un test échoue si `make generate` a été oublié.
 
-Scénario de bout en bout téléphone + PC avec passage en mode avion (Playwright requis,
-serveur lancé avec `make run` sur une base vide) :
+Scénario de bout en bout téléphone + PC avec passage en mode avion. Il démarre son propre
+serveur sur un port libre avec une base jetable, sans toucher à `data/shelterkwak.db`
+(`BASE_URL=…` pour viser un serveur existant, sur une base vide) :
 
 ```bash
+cd frontend && npx playwright install chromium   # une fois
 make e2e
 ```

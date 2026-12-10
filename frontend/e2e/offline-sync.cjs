@@ -1,9 +1,16 @@
 // Scénario de bout en bout : un téléphone et un PC, mode avion, synchronisation.
-// Prérequis : `make run` (ou un serveur sur BASE_URL) et Playwright avec Chromium.
+// Prérequis : front compilé (`make build`), Playwright et Chromium (`npx playwright install chromium`).
 // Usage : node frontend/e2e/offline-sync.cjs [dossier pour les captures]
+// Sans BASE_URL, le scénario démarre son propre serveur sur un port libre avec une base jetable,
+// pour ne jamais écrire dans une vraie base (celle de `make run` ou d'un service déjà lancé).
+const { spawn } = require("node:child_process");
+const fs = require("node:fs");
+const net = require("node:net");
+const os = require("node:os");
+const path = require("node:path");
 const { chromium, devices } = require("playwright");
 
-const BASE = process.env.BASE_URL || "http://127.0.0.1:8000";
+let BASE = process.env.BASE_URL;
 const SHOTS = process.argv[2];
 
 function check(cond, msg) {
@@ -58,7 +65,55 @@ async function openWater(page) {
 const levelText = async (page) => (await page.locator(".hero .eyebrow").textContent()).trim();
 const syncText = async (page) => (await page.locator(".sync-badge").innerText()).trim();
 
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on("error", reject);
+    srv.listen(0, "127.0.0.1", () => {
+      const { port } = srv.address();
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
+// Serveur jetable : base SQLite dans un dossier temporaire, sans jeton, supprimé à la fin.
+async function startServer() {
+  const port = await freePort();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shelterkwak-e2e-"));
+  const env = { ...process.env, SHELTERKWAK_HOST: "127.0.0.1", SHELTERKWAK_PORT: String(port), SHELTERKWAK_DB: path.join(dir, "e2e.db") };
+  delete env.SHELTERKWAK_TOKEN;
+  delete env.SHELTERKWAK_DB_URL;
+  const child = spawn("uv", ["run", "shelterkwak"], { cwd: path.join(__dirname, "..", "..", "backend"), env, detached: true, stdio: ["ignore", "ignore", "pipe"] });
+  let stderr = "";
+  child.stderr.on("data", (d) => (stderr += d));
+  const base = `http://127.0.0.1:${port}`;
+  const stop = () => {
+    try {
+      process.kill(-child.pid, "SIGTERM");
+    } catch {}
+    fs.rmSync(dir, { recursive: true, force: true });
+  };
+  for (let i = 0; i < 120; i++) {
+    if (child.exitCode !== null) break;
+    try {
+      if ((await fetch(base)).ok) return { base, stop };
+    } catch {}
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  stop();
+  throw new Error(`le serveur jetable n'a pas démarré sur ${base}\n${stderr}`);
+}
+
+let stopServer = () => {};
+
 (async () => {
+  if (!BASE) {
+    const server = await startServer();
+    BASE = server.base;
+    stopServer = server.stop;
+    console.log(`--  serveur jetable sur ${BASE}`);
+  }
   const browser = await chromium.launch();
   const phone = await browser.newContext({ ...devices["Pixel 7"] });
   const pc = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -138,7 +193,12 @@ const syncText = async (page) => (await page.locator(".sync-badge").innerText())
 
   check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
   await browser.close();
-})().catch((e) => {
-  console.error(e.message);
-  process.exit(1);
-});
+})()
+  .catch((e) => {
+    console.error(e.message);
+    process.exitCode = 1;
+  })
+  .finally(() => {
+    stopServer();
+    process.exit();
+  });
