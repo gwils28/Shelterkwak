@@ -1,7 +1,9 @@
-# Shelterkwak — Spécification v1
+# Shelterkwak : spécification
 
-> Issue de l'interview du 2 novembre 2026. Ce document fait foi pour la v1 ; les écarts
-> pris pendant l'implémentation sont consignés dans `docs/implementation-notes.md`.
+> Issue de l'interview du 2 novembre 2026 et tenue à jour depuis. Ce document décrit
+> l'application telle qu'elle est ; les écarts et choix pris pendant l'implémentation, avec leur
+> date, sont consignés dans `docs/implementation-notes.md`. La partie v1 décrit le contenu
+> (niveaux, objectifs, écrans), la partie v2 l'architecture hors ligne qui l'a remplacée.
 
 ## 1. Objectif
 
@@ -22,13 +24,13 @@ qu'on décoche un objectif ou que le foyer s'agrandit.
 
 | Sujet | Décision |
 |---|---|
-| Backend | Python 3.13, FastAPI, SQLModel, SQLite (`data/shelterkwak.db`), géré avec `uv` |
-| Front-end | React + TypeScript + Vite, tour dessinée en SVG |
-| Utilisateurs | Une instance = un foyer, plusieurs membres décrits ; pas d'authentification en v1 |
+| Backend | Python 3.13, FastAPI, SQLModel, SQLite (`data/shelterkwak.db`), géré avec `uv` : stocke le journal d'opérations et sert la PWA (v2) |
+| Front-end | PWA React + TypeScript + Vite, tour dessinée en SVG ; tout le calcul se fait dans l'app (v2) |
+| Utilisateurs | Une instance = un foyer, plusieurs membres décrits ; pas de comptes, jeton partagé facultatif pour la synchronisation (`SHELTERKWAK_TOKEN`) |
 | Interview | Arbre de questions local, déterministe, décrit en YAML ; pas de LLM en v1 |
-| Catalogue | Axes, niveaux, objectifs, besoins et interview en YAML versionnés dans `catalog/` |
+| Catalogue | Axes, niveaux, objectifs, besoins, interview, objets, talents, fiches Crise et repères d'achat en YAML versionnés dans `catalog/` |
 | Calcul du niveau | **Paliers bloquants** : le niveau N+1 n'est atteint que si tous les objectifs requis des niveaux ≤ N+1 applicables au foyer sont validés |
-| Moteur | Module Python pur (`engine.py`), sans I/O, entièrement testé |
+| Moteur | Module Python pur (`engine.py`, `replay.py`, `interview.py`), sans I/O, entièrement testé : la référence, portée en TypeScript (v2) |
 | Hors ligne | Aucune dépendance réseau à l'exécution |
 
 ## 3. Les 9 niveaux (horizon de résilience)
@@ -124,12 +126,13 @@ temps réel.
 5. **Changement du foyer** : un membre de plus augmente les besoins journaliers, un tag
    nouveau (bébé, animal) rend applicables de nouveaux objectifs requis.
 
-Le niveau est recalculé à chaque lecture ; s'il a changé depuis le dernier instantané, un
-évènement `level_changed` est journalisé avec la cause probable.
+Le niveau est recalculé à chaque lecture, rien n'est stocké : les changements de niveau et leur
+cause probable sont retrouvés en rejouant le journal (§10 et §16).
 
 ## 6. Foyer et contexte
 
-- Membres : nom, type (`adulte`, `senior`, `enfant`, `bebe`, `animal`) et, pour les humains,
+- Membres : nom, type (`adulte`, `senior`, `enfant`, `bebe`, `animal_petit`, `animal_grand`,
+  `animal` pour un autre animal) et, pour les humains,
   des **particularités de santé ou physiques** (`conditions`, liste d'ids de
   `member_conditions` dans `catalog/axes.yaml`) : traitement régulier, lunettes ou lentilles,
   appareil auditif, mobilité réduite, appareil médical électrique, diabète sous insuline,
@@ -190,18 +193,18 @@ Liste ordonnée, personnalisée au foyer, contexte et tags :
 
 ## 10. Historique
 
-Journal d'évènements (`objective_validated`, `objective_unvalidated`, `stock_added`,
-`stock_updated`, `stock_removed`, `household_updated`, `context_changed`,
-`level_changed`, `onboarding_completed`) et courbe du niveau dans le temps à partir des
-instantanés.
+Dérivé du journal d'opérations (§16), sans rien stocker de plus : une entrée lisible par
+opération (« Objectif validé : … »), une entrée `level_changed` à chaque montée ou baisse du niveau
+avec sa cause probable, et la courbe du niveau dans le temps. Les baisses sans action (stock
+périmé, fin de sursis) sont placées à leur date.
 
 ## 11. Écrans
 
-Cinq onglets : barre en bas de l'écran sur téléphone, rail à gauche sur grand écran. La Crise
-n'est pas un onglet : un bouton rouge toujours visible dans l'en-tête. Changer d'onglet ramène en
-haut de page.
+Six onglets (Tour, Objectifs, Inventaire, Compétences, Parcours, Foyer) : barre en bas de l'écran
+sur téléphone, rail à gauche sur grand écran. La Crise n'est pas un onglet : un bouton rouge
+toujours visible dans l'en-tête. Changer d'onglet ramène en haut de page.
 
-1. **Onboarding** (si aucun foyer).
+1. **Onboarding** (`/bienvenue`, si aucun foyer).
 2. **Tour** (accueil, `/`) : la tour SVG de 9 assises en grand (acquises en couleur, en cours en
    gris avec remplissage d'or, à venir esquissées ; fissure sur une assise acquise contenant une
    validation en sursis ; anneau doré face au palier visé), niveau et barre vers le palier
@@ -240,7 +243,8 @@ haut de page.
    retiré. Un talent retiré du catalogue (`retired`) quitte la grille mais reste affiché s'il est
    coché. Le titre de la spécialité dépend du rang le plus haut atteint.
 6. **Parcours** (`/historique`) : courbe du niveau et journal.
-7. **Foyer** : membres, couleur de la tour, contexte actuel et cible, objectifs déclarés, synchronisation.
+7. **Foyer** (`/foyer`) : membres, couleur de la tour, contexte actuel et cible, objectifs déclarés,
+   synchronisation (serveur, jeton) et sauvegarde JSON (export, import).
 8. **Crise** (`/crise`, bouton de l'en-tête) : écran du jour J, hors ligne et imprimable, pensé
    pour une personne sous stress. Dans l'ordre : boutons d'appel (15, 112, 18, 17, SMS 114) et
    rappel de respiration ; fiches réflexes repliées, « Premiers secours » puis « Situations »
@@ -256,25 +260,24 @@ retrouver quand le niveau a baissé.
 
 ## 12. API (préfixe `/api`)
 
+Depuis la v2, l'app calcule tout elle-même à partir de son journal : le serveur ne fait que
+stocker le journal partagé et servir la PWA. Les routes REST de la v1 (foyer, objectifs, stock,
+interview…) ont disparu, remplacées par des opérations (§16). Si `SHELTERKWAK_TOKEN` est défini,
+chaque appel doit présenter ce jeton.
+
 | Méthode | Chemin | Rôle |
 |---|---|---|
-| GET | `/catalog` | Niveaux, axes, contextes, catégories |
-| GET | `/interview` | Questions de l'interview |
-| GET/PUT | `/household` | Foyer, membres, contextes, objectifs déclarés |
-| POST | `/onboarding` | Crée le foyer à partir des réponses de l'interview |
-| GET | `/dashboard` | Niveau, tour, niveaux par axe, checklist, alertes |
-| GET | `/objectives` | Objectifs avec statut |
-| POST/DELETE | `/objectives/{id}/validation` | Valider / décocher |
-| GET/POST | `/stock` ; PUT/DELETE `/stock/{id}` | Inventaire |
-| GET | `/autonomy` | Jours d'autonomie par catégorie |
-| GET | `/history` | Évènements et instantanés de niveau |
-| POST | `/reset` | Efface le foyer (recommencer l'onboarding) |
+| GET | `/health` | État du serveur, heure, nombre d'opérations stockées |
+| POST | `/sync` | Envoie les opérations de l'appareil, reçoit celles des autres (§17) |
+| GET | `/ops` | Tout le journal du serveur, dans l'ordre de réception |
+| GET | `/dashboard` | Tableau de bord recalculé par le moteur Python depuis le journal (lecture seule) |
+| GET | `/history` | Instantanés de niveau et journal lisible, dérivés du journal |
 
-## 13. Hors périmètre v1 (pistes)
+## 13. Hors périmètre (pistes)
 
-Objectifs personnalisés, PWA hors ligne, multi-foyers et authentification, interview
-conversationnelle par LLM (local ou API), notifications, export/import JSON, backend Rust,
-déploiement sur Raspberry Pi.
+Réalisés depuis en v2 : objectifs personnalisés, PWA hors ligne, export et import JSON.
+Restent hors périmètre : multi-foyers et comptes, interview conversationnelle par LLM (local ou
+API), notifications, backend Rust, déploiement sur Raspberry Pi.
 
 ## 14. Critères d'acceptation
 
@@ -285,7 +288,7 @@ déploiement sur Raspberry Pi.
 
 ---
 
-# v2 — Application hors ligne sur téléphone
+# v2 : application hors ligne sur téléphone
 
 > Issue de l'interview du 2 novembre 2026 (deuxième série).
 
@@ -299,6 +302,7 @@ déploiement sur Raspberry Pi.
 | Moteur | Porté en TypeScript ; le moteur Python reste la référence. Des cas de test générés par Python (`fixtures/`) sont rejoués par les deux implémentations |
 | Objectifs perso | Créés par l'utilisateur : axe, palier, requis ou bonus, action ou compétence, revalidation facultative. Ils comptent dans le niveau comme ceux du catalogue |
 | Relecture du catalogue | Page commentable publiée à part ; les commentaires sont reportés dans `catalog/*.yaml` |
+| Hébergement | Front aussi publié sur GitHub Pages, sans serveur ; il peut se synchroniser avec le serveur du foyer (`docs/hebergement.md`) |
 
 ## 16. Modèle de données : journal d'opérations
 
@@ -315,7 +319,7 @@ cible, **la dernière écrite gagne**.
 | `notes.set` | Remplace le texte d'une fiche de l'écran Crise (`key` = id de `crisis.yaml`) |
 | `item.set` / `item.delete` | Déclare (niveau, quantité, rangement, note, `expires_on` facultatif) / retire une carte d'inventaire (`item_id` = id de `items.yaml`) |
 | `talent.set` / `talent.delete` | Coche (date `acquired_on` facultative, note, `holders` facultatif : personnes du foyer qui le maîtrisent, 1 par défaut) / retire un talent (`talent_id` = id de `talents.yaml`) |
-| `onboarding` | Marque la fin de l'interview (les effets sont des opérations ordinaires émises juste avant) |
+| `onboarding` | Fin de l'interview : une seule opération porte le foyer, les acquis et les stocks estimés |
 | `reset` | Efface tout ce qui précède |
 
 L'historique est **dérivé** : le niveau est recalculé après chaque opération et à chaque date où

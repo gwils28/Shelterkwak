@@ -1,6 +1,9 @@
-# Notes d'implémentation (v1)
+# Notes d'implémentation
 
-Écarts et choix pris pendant l'implémentation, par rapport à `SPEC.md`.
+Écarts et choix pris pendant l'implémentation, par rapport à `SPEC.md`. Les sections sont datées
+et se lisent dans l'ordre : une section récente peut remplacer une décision plus ancienne (par
+exemple, la tour de la section du 2026-12-05 remplace les monuments). `SPEC.md` décrit l'état
+actuel.
 
 ## Moteur
 - **Niveau 0 « Débutant »** : le niveau 1 a ses propres critères ; un foyer qui ne les valide
@@ -315,3 +318,8 @@ Voir `docs/conseil/2026-11-11-competences.md`.
 - Champ `show_defense_gear` du foyer, lu par le front seulement (comme `tower_color`) : l'inventaire
   affiche alors toutes les cartes du groupe `defense`, sans les compter dans l'avancement ni dans
   les prochains achats.
+
+## Scénario de bout en bout sur un serveur jetable (2026-12-10)
+- Sans `BASE_URL`, `frontend/e2e/offline-sync.cjs` démarre le serveur sur un port libre, avec une
+  base SQLite temporaire et sans jeton, puis l'arrête et supprime la base. Il visait le port 8000,
+  où peut tourner un serveur sur une vraie base. Playwright est une dépendance de dev du front.
