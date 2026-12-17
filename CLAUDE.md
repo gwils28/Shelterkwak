@@ -4,7 +4,7 @@ App locale de suivi de préparation d'un foyer. Spec : `SPEC.md` ; écarts : `do
 
 ## Commandes
 - `make check-fast` : ruff + pytest backend. `make check` : tout, front compris (typecheck, vitest, build).
-- `make dev` : API :8000 + Vite :5173. `make run` : un seul processus sur :8000. `make e2e` : scénario hors ligne Playwright.
+- `make dev` : API :8000 + Vite :5173. `make run` : un seul processus sur :8000. `make e2e` : scénario hors ligne Playwright, sur un serveur et une base jetables.
 - `make generate` après toute modification de `catalog/*.yaml` ou des moteurs.
 - Backend : `cd backend && uv run …` (Python 3.13). Front : `cd frontend && npm …`.
 

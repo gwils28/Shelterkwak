@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import { Column, romanNumeral } from "../components/Column";
 import { LevelInfo } from "../components/LevelInfo";
 import { BackupActions, ServerSettings } from "../components/SyncSettings";
 import { MembersEditor } from "../components/MembersEditor";
-import { MonumentPicker } from "../components/MonumentPicker";
-import type { MonumentStyle } from "../lib/monument";
+import { Tower } from "../components/Tower";
+import { romanNumeral } from "../lib/tower";
 import { CATALOG } from "../engine/catalog";
 import { type Answer, questionOptions } from "../engine/interview";
 import { type ContextId, isAnimal, type Question } from "../engine/types";
@@ -24,7 +23,6 @@ export function OnboardingPage() {
   const catalog = CATALOG;
   const [step, setStep] = useState<Step>("foyer");
   const [name, setName] = useState("Mon foyer");
-  const [monument, setMonument] = useState<MonumentStyle>("colonne");
   const [members, setMembers] = useState<MemberIn[]>([{ name: "", type: "adulte", conditions: [], medical: false }]);
   const [context, setContext] = useState<ContextId>("appartement");
   const [target, setTarget] = useState<ContextId | "">("");
@@ -59,14 +57,13 @@ export function OnboardingPage() {
         target_context: target || null,
         target_date: target && targetDate ? targetDate : null,
         members: members.map((m) => ({ ...m, name: m.name.trim() })),
-        monument,
       },
       answers,
     );
     setResult({ payload, dashboard: previewOnboarding(payload) });
     setStep("resultat");
   };
-  // Enregistrer l'interview fait basculer l'application sur la colonne.
+  // Enregistrer l'interview fait basculer l'application sur la tour.
   const openDashboard = () => result && void actions.commitOnboarding(result.payload);
 
   return (
@@ -75,7 +72,7 @@ export function OnboardingPage() {
         <h1>
           <span className="brand-mark">▥</span> Shelterkwak
         </h1>
-        <p>Bâtis le monument de résilience de ton foyer, palier après palier.</p>
+        <p>Bâtis la tour de résilience de ton foyer, palier après palier.</p>
         <ol className="steps">
           {(["foyer", "contexte", "interview", "resultat"] as Step[]).map((s, i) => (
             <li key={s} className={s === step ? "active" : ""}>
@@ -106,9 +103,6 @@ export function OnboardingPage() {
             <input value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <MembersEditor members={members} onChange={setMembers} types={catalog.member_types} conditions={catalog.member_conditions} />
-          <h2>Ton monument</h2>
-          <p className="hint">Chaque palier acquis se colore ; ceux qui restent à bâtir sont gris. Modifiable ensuite dans l'onglet Foyer.</p>
-          <MonumentPicker value={monument} onChange={setMonument} />
           <div className="actions">
             <button className="primary" disabled={!membersOk} onClick={() => setStep("contexte")}>
               Continuer
@@ -195,7 +189,7 @@ export function OnboardingPage() {
         return (
         <section className="panel result">
           <div className="result-column">
-            <Column tiers={r.tiers} level={r.level} goalLevel={r.household.goal_level} monument={monument} />
+            <Tower tiers={r.tiers} level={r.level} goalLevel={r.household.goal_level} />
           </div>
           <div>
             <div className="level-badge big">{romanNumeral(r.level)}</div>
@@ -205,7 +199,7 @@ export function OnboardingPage() {
             <p>{r.level_info.summary}</p>
             {r.next_level_info && (
               <p>
-                Pour poser le tambour suivant (<strong>{r.next_level_info.name}</strong>
+                Pour poser l'assise suivante (<strong>{r.next_level_info.name}</strong>
                 <LevelInfo level={r.next_level_info} />), il te reste{" "}
                 {r.checklist.filter((i) => i.kind === "blocking").length} objectif(s) à valider. Ils t'attendent dans ta
                 checklist.
@@ -214,7 +208,7 @@ export function OnboardingPage() {
             <p className="hint">Tu pourras corriger tout ce que l'interview a déclaré dans les onglets Objectifs et Inventaire.</p>
             <div className="actions">
               <button className="primary" onClick={openDashboard}>
-                Voir ma colonne
+                Voir ma tour
               </button>
             </div>
           </div>

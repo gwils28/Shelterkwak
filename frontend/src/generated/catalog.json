@@ -5602,6 +5602,58 @@
    "redundancy": false
   },
   {
+   "id": "defense.sport_frappe",
+   "axis": "defense",
+   "level": 6,
+   "title": "Un adulte pratique un sport de frappe en club (boxe anglaise, kick-boxing, muay thaï, boxe française) : garde, directs, crochets, coups de pied bas, genoux et coudes",
+   "description": "",
+   "why": "Frapper juste et fort, sans se blesser la main, ne s'improvise pas : un an de club donne des réflexes qu'aucun stage ne remplace.",
+   "kind": "skill",
+   "required": false,
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires_tags": [],
+   "excludes_tags": [
+    "mobilite_reduite",
+    "grossesse"
+   ],
+   "revalidate_days": 365,
+   "due_month": null,
+   "stock": null,
+   "custom": false,
+   "every_adult": false,
+   "redundancy": false
+  },
+  {
+   "id": "defense.sport_prehension",
+   "axis": "defense",
+   "level": 6,
+   "title": "Un adulte pratique un sport de préhension en club (judo, lutte, jiu-jitsu brésilien, sambo) : chuter, se dégager, rester debout, se relever du sol",
+   "description": "",
+   "why": "La plupart des bagarres finissent au corps à corps ou au sol ; savoir tomber et se relever compte plus que bien frapper.",
+   "kind": "skill",
+   "required": false,
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires_tags": [],
+   "excludes_tags": [
+    "mobilite_reduite",
+    "grossesse"
+   ],
+   "revalidate_days": 365,
+   "due_month": null,
+   "stock": null,
+   "custom": false,
+   "every_adult": false,
+   "redundancy": false
+  },
+  {
    "id": "cyber.chiffrement",
    "axis": "cyber",
    "level": 6,
@@ -6534,6 +6586,32 @@
    "requires_tags": [],
    "excludes_tags": [],
    "revalidate_days": null,
+   "due_month": null,
+   "stock": null,
+   "custom": false,
+   "every_adult": false,
+   "redundancy": false
+  },
+  {
+   "id": "defense.sparring",
+   "axis": "defense",
+   "level": 8,
+   "title": "Un adulte fait du sparring régulier à intensité contrôlée (gants, protège-dents, entraîneur) : encaisser, garder sa garde fatigué, enchaîner et se relever",
+   "description": "",
+   "why": "Le stress d'un vrai échange fait oublier tout ce qui n'a été travaillé qu'à vide.",
+   "kind": "skill",
+   "required": false,
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires_tags": [],
+   "excludes_tags": [
+    "mobilite_reduite",
+    "grossesse"
+   ],
+   "revalidate_days": 365,
    "due_month": null,
    "stock": null,
    "custom": false,
@@ -9199,8 +9277,28 @@
    "group": "secours",
    "steps": [
     "Ne répond pas et ne respire pas (ou respire anormalement) : appeler le 15 ou le 112, haut-parleur activé.",
-    "Masser tout de suite : talon de la main au centre de la poitrine, bras tendus, enfoncer de 5 à 6 cm, 100 à 120 fois par minute.",
+    "Masser tout de suite (adulte) : talon de la main au centre de la poitrine, bras tendus, enfoncer de 5 à 6 cm, 100 à 120 fois par minute.",
+    {
+     "text": "Enfant : talon d'une seule main au centre de la poitrine, enfoncer d'un tiers du thorax (environ 5 cm), même rythme. 15 compressions, puis 2 insufflations : tête basculée en arrière, menton élevé, nez pincé, souffler jusqu'à voir la poitrine se soulever. Répéter.",
+     "tags_any": [
+      "bebe",
+      "enfants"
+     ]
+    },
+    {
+     "text": "Nourrisson (tient sur l'avant-bras) : mains autour du thorax, deux pouces superposés au centre de la poitrine, enfoncer d'un tiers (environ 4 cm), même rythme. 15 compressions, puis 2 insufflations douces : tête droite sans la basculer, menton élevé, bouche sur la bouche et le nez du bébé. Répéter.",
+     "tags_any": [
+      "bebe"
+     ]
+    },
     "Faire chercher un défibrillateur et l'utiliser dès qu'il arrive : il guide à la voix.",
+    {
+     "text": "Défibrillateur chez l'enfant ou le nourrisson : électrodes enfant si possible ; sinon électrodes adulte, une au milieu de la poitrine, l'autre au milieu du dos.",
+     "tags_any": [
+      "bebe",
+      "enfants"
+     ]
+    },
     "Ne pas s'arrêter avant le relais des secours ou le retour d'une respiration normale."
    ]
   },
@@ -9241,7 +9339,14 @@
     "Elle ne peut ni parler, ni tousser, ni respirer : jusqu'à 5 claques vigoureuses dans le dos, penchée en avant.",
     "Sans effet : jusqu'à 5 compressions abdominales (poing au creux de l'estomac, tirer vers soi et vers le haut). Alterner.",
     {
-     "text": "Bébé : à plat ventre sur l'avant-bras, 5 claques dans le dos, puis 5 compressions de la poitrine à deux doigts.",
+     "text": "Jeune enfant (tient sur la cuisse) : l'allonger sur la cuisse, visage vers le bas, 1 à 5 claques entre les omoplates. Sans effet : à genoux derrière lui, 1 à 5 compressions abdominales, poing juste au-dessus du nombril. Alterner.",
+     "tags_any": [
+      "bebe",
+      "enfants"
+     ]
+    },
+    {
+     "text": "Nourrisson (tient sur l'avant-bras) : à plat ventre sur l'avant-bras, tête plus basse que le thorax, 1 à 5 claques entre les omoplates. Sans effet : sur le dos, sur les cuisses, tête basse, mains autour du thorax, 1 à 5 compressions au centre de la poitrine avec les deux pouces superposés. Jamais sur le ventre. Alterner.",
      "tags_any": [
       "bebe"
      ]
@@ -13741,74 +13846,6 @@
    "opt_in": false
   },
   {
-   "id": "ruban_adhesif",
-   "group": "abri",
-   "name": "Ruban adhésif",
-   "icon": "📦",
-   "kind": "consommable",
-   "basis": "options",
-   "category": null,
-   "description": "Réparer, calfeutrer, étiqueter, fixer une bâche : le ruban toilé (duct tape) répare presque tout, au moins provisoirement.",
-   "caution": "",
-   "proves": [],
-   "objectives": [],
-   "tiers": [
-    {
-     "tier": "rustique",
-     "contents": "Un rouleau de ruban adhésif toilé",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "commun",
-     "contents": "Ruban toilé et ruban de masquage pour étiqueter",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "confirme",
-     "contents": "Deux rouleaux de ruban toilé large et un rouleau de ruban aluminium pour les réparations",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "epique",
-     "contents": "Ruban toilé, ruban américain renforcé, ruban d'étanchéité pour la plomberie et ruban électrique",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    },
-    {
-     "tier": "legendaire",
-     "contents": "Assortiment complet (toilé, aluminium, étanchéité, électrique, réparation de bâche), un rouleau plat dans chaque sac",
-     "min_days": null,
-     "proves": [],
-     "objectives": [],
-     "includes": [],
-     "basket": [],
-     "basket_notes": []
-    }
-   ],
-   "crisis": false,
-   "requires_tags": [],
-   "opt_in": false
-  },
-  {
    "id": "bache",
    "group": "abri",
    "name": "Bâche",
@@ -17091,6 +17128,93 @@
    "opt_in": true
   },
   {
+   "id": "equipement_combat",
+   "group": "defense",
+   "name": "Équipement de sports de combat",
+   "icon": "🥊",
+   "kind": "equipement",
+   "basis": "contenu",
+   "category": null,
+   "description": "Pour s'entraîner en club et à la maison sans se blesser : on frappe fort seulement avec des mains bandées et des partenaires protégés.",
+   "caution": "",
+   "proves": [],
+   "objectives": [],
+   "tiers": [
+    {
+     "tier": "rustique",
+     "contents": "De quoi commencer en club",
+     "min_days": null,
+     "proves": [],
+     "objectives": [],
+     "includes": [
+      "Bandes de boxe (4 m)",
+      "Protège-dents moulé"
+     ],
+     "basket": [],
+     "basket_notes": []
+    },
+    {
+     "tier": "commun",
+     "contents": "Les gants et les protections",
+     "min_days": null,
+     "proves": [],
+     "objectives": [],
+     "includes": [
+      "Gants de boxe de 14 à 16 oz pour l'entraînement",
+      "Coquille ou protège-poitrine",
+      "Corde à sauter"
+     ],
+     "basket": [],
+     "basket_notes": []
+    },
+    {
+     "tier": "confirme",
+     "contents": "Prêt pour le sparring",
+     "min_days": null,
+     "proves": [],
+     "objectives": [],
+     "includes": [
+      "Protège-tibias",
+      "Casque d'entraînement",
+      "Kimono ou tenue de grappling pour la préhension"
+     ],
+     "basket": [],
+     "basket_notes": []
+    },
+    {
+     "tier": "epique",
+     "contents": "S'entraîner à la maison",
+     "min_days": null,
+     "proves": [],
+     "objectives": [],
+     "includes": [
+      "Sac de frappe lourd fixé au plafond ou sur pied",
+      "Pattes d'ours ou paos pour travailler à deux",
+      "Bouclier de frappe pour les frappes de self-défense"
+     ],
+     "basket": [],
+     "basket_notes": []
+    },
+    {
+     "tier": "legendaire",
+     "contents": "Un coin d'entraînement",
+     "min_days": null,
+     "proves": [],
+     "objectives": [],
+     "includes": [
+      "Tapis de sol pour les chutes et le sol",
+      "Couteau et bâton d'entraînement factices",
+      "Matériel pour deux partenaires, pour s'entraîner en famille"
+     ],
+     "basket": [],
+     "basket_notes": []
+    }
+   ],
+   "crisis": false,
+   "requires_tags": [],
+   "opt_in": true
+  },
+  {
    "id": "poignard",
    "group": "defense",
    "name": "Couteau-poignard",
@@ -18893,6 +19017,552 @@
      "why": "Le petit outil à ressort le plus diffusé chez les secours, fabriqué aux États-Unis, certifié TÜV, distribué depuis Nantes ; un par place avant sur le pare-soleil, à remplacer après usage ou tous les 5 à 10 ans."
     }
    ]
+  },
+  {
+   "item": "outils",
+   "tier": "rustique",
+   "criteria": "Des tournevis à lame acier traitée et pointe usinée qui ne foire pas la vis (fente et Pozidriv, l'empreinte des vis à bois en Europe), une pince universelle forgée d'une marque d'outillage professionnel, garanties et vendues à l'unité pour remplacer une pièce perdue.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Wera",
+     "model": "Kraftform Plus 334/355/6 (05105656001)",
+     "price": "34-40 €",
+     "market": "france",
+     "why": "Quatre fentes et deux Pozidriv (PZ1, PZ2) à pointe Lasertip qui tient dans la vis, poignée Kraftform des artisans, le bon assortiment pour la visserie d'une maison."
+    },
+    {
+     "brand": "Knipex",
+     "model": "Pince universelle 03 06 180 (isolée VDE 1000 V)",
+     "price": "30-40 €",
+     "market": "france",
+     "why": "Pince allemande forgée, tranchants trempés, isolée 1000 V pour le jour où un fil traîne, la référence des électriciens."
+    },
+    {
+     "brand": "Facom",
+     "model": "Protwist ATD.J6PB (6 tournevis fente et Pozidriv)",
+     "price": "35-42 €",
+     "market": "france",
+     "why": "Même composition chez la marque française des garagistes, vendue dans les grandes surfaces de bricolage."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "commun",
+   "criteria": "Une perceuse-visseuse 18 V à moteur sans charbons, mandrin métal de 13 mm, deux batteries de 4 à 5 Ah, dans une gamme professionnelle de batteries qui dure (la même batterie servira à d'autres outils) et dont les pièces restent disponibles.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Makita",
+     "model": "DDF485RTJ (2 batteries BL1850B 5 Ah, chargeur rapide DC18RC, Makpac)",
+     "price": "240-330 €",
+     "market": "france",
+     "why": "Compacte, sans charbons, gamme LXT 18 V qui compte des centaines d'outils, très répandue chez les artisans et les réparateurs."
+    },
+    {
+     "brand": "Bosch Professional",
+     "model": "GSR 18V-55 (06019H5200, 2 batteries 4 Ah, L-BOXX)",
+     "price": "310-420 €",
+     "market": "france",
+     "why": "La gamme bleue Bosch des pros, sans charbons, batteries 18 V compatibles avec toute la gamme Professional."
+    },
+    {
+     "brand": "DeWalt",
+     "model": "DCD800D2 20V MAX XR (2 batteries 2 Ah, chargeur)",
+     "price": "140-240 $",
+     "market": "usa",
+     "why": "Successeur de la DCD791, sans charbons, la plateforme 20V MAX la plus répandue sur les chantiers américains, mais batteries de 2 Ah seulement."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "confirme",
+   "criteria": "Un vérificateur d'absence de tension bipolaire (VAT) conforme à la norme EN 61243-3, qui signale la tension même piles déchargées et qui est classé au moins CAT III pour le tableau de la maison ; un détecteur sans contact ne suffit pas pour couper et toucher.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Fluke",
+     "model": "T110",
+     "price": "150-200 €",
+     "market": "france",
+     "why": "VAT conçu selon EN 61243-3:2014, CAT IV 600 V, IP64, vibreur et charge commutable qui écarte les tensions fantômes, détection garantie même sans piles."
+    },
+    {
+     "brand": "Chauvin Arnoux",
+     "model": "C.A 771 IP2X (P01191771A)",
+     "price": "225-240 €",
+     "market": "france",
+     "why": "VAT d'un fabricant français à IEC 61243-3, CAT IV 1000 V, utilisé par les électriciens et vendu chez les distributeurs pros."
+    },
+    {
+     "brand": "Fluke",
+     "model": "T90",
+     "price": "100-130 €",
+     "market": "france",
+     "why": "Le VAT Fluke d'entrée de gamme, même norme EN 61243-3:2014 et détection sans piles, sans vibreur ni étanchéité IP64, suffit pour un foyer."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "epique",
+   "criteria": "Une tronçonneuse à batterie d'une marque forestière vendue et entretenue par un réseau de revendeurs (pas de vidange, pas de mélange à stocker), guide de 35 à 40 cm, frein de chaîne ; et pas sans les EPI : jambières EN ISO 11393-2 (qui remplace EN 381-5) d'une classe au moins égale à la vitesse de chaîne (classe 2 pour 24 m/s), casque forestier à visière grillagée et protections auditives, gants, et une formation avant tout usage.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Stihl",
+     "model": "MSA 220 C-B en pack (batterie AP 30.0, chargeur AL 301, guide 40 cm)",
+     "price": "800-990 €",
+     "market": "france",
+     "why": "Tronçonneuse à batterie 36 V de la gamme pro AP, chaîne à 24 m/s, 5,6 kg avec batterie, vendue et réparée par les revendeurs Stihl partout en France."
+    },
+    {
+     "brand": "Husqvarna",
+     "model": "440i avec batterie BLi30 (7,7 Ah) et chargeur QC 250",
+     "price": "880-920 €",
+     "market": "europe",
+     "why": "Plateforme 36 V BLi-X de la marque forestière suédoise, batterie de grande capacité, guide jusqu'à 50 cm, kit en vente sur le site belge."
+    }
+   ]
+  },
+  {
+   "item": "outils",
+   "tier": "legendaire",
+   "criteria": "Un établi de menuisier en hêtre massif, plateau épais (80 mm ou plus), presse avant et presse arrière à vis métal, trous de valets, lourd (plus de 100 kg) pour qu'il ne bouge pas ; un meuble qui se transmet, pas un plateau en aggloméré.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Sjöbergs",
+     "model": "Elite 2000",
+     "price": "1 700-1 850 €",
+     "market": "europe",
+     "why": "Établi suédois en hêtre massif, plateau de 85 mm sur 1,80 m, 125 kg, presse avant de 740 mm et quatre valets ronds, la référence des ébénistes amateurs exigeants."
+    },
+    {
+     "brand": "Ulmia",
+     "model": "Hobelbank Modell 3 (plateau 2 000 mm)",
+     "price": "1 650-2 150 €",
+     "market": "europe",
+     "why": "Établi de menuisier allemand fabriqué depuis des générations, à presses à vis, qui se retrouve encore en état sur le marché de l'occasion des décennies plus tard."
+    }
+   ]
+  },
+  {
+   "item": "porte_securisee",
+   "tier": "commun",
+   "criteria": "Un cylindre européen certifié A2P (une étoile au moins) d'une marque de serrurerie, avec carte de propriété pour que les doubles ne se fassent que sur présentation, à la bonne longueur (il ne dépasse pas de la porte, sinon il se casse) et conforme à EN 1303.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Bricard",
+     "model": "Serial S A2P* double entrée 30x30 (réf. 4315070, sans protecteur)",
+     "price": "75-90 €",
+     "market": "france",
+     "why": "Le cylindre de base des serruriers : 4 clés réversibles, anti-bumping breveté BKP, inserts anti-perçage, 10 ans de garantie annoncés par le fabricant."
+    },
+    {
+     "brand": "Vachette (Assa Abloy)",
+     "model": "Radial NT+ A2P** 32,5x32,5 (27482000)",
+     "price": "240-260 €",
+     "market": "france",
+     "why": "Deux étoiles A2P, boucliers en carbure de tungstène contre le perçage, carte de propriété, quatre clés de couleur."
+    }
+   ]
+  },
+  {
+   "item": "porte_securisee",
+   "tier": "confirme",
+   "criteria": "Une serrure multipoints en applique certifiée A2P (3 points au moins), avec le cylindre prévu par la certification, posée par un serrurier sur une porte pleine qui tient les gâches ; la certification ne vaut qu'avec son cylindre, et une serrure A2P sur une porte creuse ne retarde pas grand-chose.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Picard Serrures",
+     "model": "Kleops A2P* 3 points à pompe, cylindre VAK (tringle en plus)",
+     "price": "750-800 €",
+     "market": "france",
+     "why": "Serrure haut de gamme certifiée CNPP, pênes haut, bas et latéral, cylindre fourni avec carte de propriété, d'un fabricant de serrurerie de sûreté français."
+    },
+    {
+     "brand": "Bricard",
+     "model": "Série 73 A2P 3 points en applique (sans cylindre)",
+     "price": "300-480 €",
+     "market": "france",
+     "why": "Serrure 3 points certifiée A2P d'une marque des serruriers, à compléter avec un cylindre Bricard A2P à protecteur (200 € environ)."
+    }
+   ]
+  },
+  {
+   "item": "porte_securisee",
+   "tier": "epique",
+   "criteria": "Un bloc-porte (vantail, bâti et serrure) certifié A2P BP1 au moins, vendu et posé par un installateur agréé du fabricant, avec le numéro de certificat CNPP sur le devis ; la certification ne vaut qu'avec la pose prévue. Pour un locataire, accord écrit du propriétaire (et de la copropriété pour une porte palière).",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Fichet",
+     "model": "Palieris G371 (bloc-porte palière A2P BP1)",
+     "price": "1 500-3 000 €",
+     "market": "france",
+     "why": "Bloc-porte palière à recouvrement et bâti acier 20/10 mm, chez la marque de référence de la porte blindée en France, posé par le réseau Fichet ; prix sur devis, fourchette des guides pour un BP1 posé."
+    },
+    {
+     "brand": "Picard Serrures",
+     "model": "Diamant 2 (bloc-porte palière A2P BP1, 70 mm)",
+     "price": "2 200-3 500 €",
+     "market": "france",
+     "why": "Bloc-porte sur mesure de 70 mm avec entrebâilleur intégré, déverrouillable de l'extérieur avec la clé, et serrure A2P de 3 à 5 points ; prix sur devis."
+    }
+   ]
+  },
+  {
+   "item": "alarme",
+   "tier": "commun",
+   "criteria": "Un projecteur LED à détecteur infrarouge en 230 V d'une marque d'éclairage professionnelle : détection orientable sur 180° à une dizaine de mètres, IP44 au moins, durée et seuil crépusculaire réglables, garantie longue ; posé assez haut pour qu'on ne puisse pas le dévisser à la main.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Steinel",
+     "model": "XLED home 2 S (1 550 lm)",
+     "price": "100-120 €",
+     "market": "france",
+     "why": "Le fabricant allemand du détecteur de présence, capteur 180° à 10 m, IP44, LED de 25 000 h, 5 ans de garantie commerciale annoncés."
+    },
+    {
+     "brand": "Steinel",
+     "model": "XLED home 2 XL (2 124 lm)",
+     "price": "150-160 €",
+     "market": "france",
+     "why": "Même projecteur en plus puissant pour une cour, une allée ou un grand jardin."
+    }
+   ]
+  },
+  {
+   "item": "alarme",
+   "tier": "confirme",
+   "criteria": "Une alarme sans fil EN 50131 grade 2 (NF&A2P 2 boucliers si l'assureur l'exige), radio bidirectionnelle supervisée en 868 MHz qui signale le brouillage, centrale et sirène qui tiennent sur batterie pendant une coupure, contacts d'ouverture sur les accès, un détecteur de mouvement et une sirène intérieure.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Ajax",
+     "model": "StarterKit 2 (Hub 2) et sirène intérieure HomeSiren Jeweller",
+     "price": "400-450 €",
+     "market": "france",
+     "why": "Système des installateurs européens, radio Jeweller en 868 MHz, 16 h de batterie de secours dans la centrale, gamme déclarée grade 2, extensible sans changer de centrale ; pas NF&A2P."
+    },
+    {
+     "brand": "Homiris (EPS)",
+     "model": "Formule Confort (matériel fourni, sirène 105 dB)",
+     "price": "22-28 €/mois",
+     "market": "france",
+     "why": "Pour ne rien acheter : alarme posée, entretenue et piles changées par l'opérateur, engagement de 12 mois."
+    }
+   ]
+  },
+  {
+   "item": "alarme",
+   "tier": "epique",
+   "criteria": "Une télésurveillance assurée par un centre certifié APSAD (référentiel I31), avec levée de doute (images ou écoute) avant l'appel au 17, l'intervention d'un agent et la maintenance comprises ; regarder la durée d'engagement et les frais de résiliation avant de signer. La caméra filme l'entrée côté logement, jamais la voie publique.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Homiris (EPS)",
+     "model": "Formule Sérénité",
+     "price": "32-40 €/mois",
+     "market": "france",
+     "why": "Centres de télésurveillance EPS certifiés APSAD P5, levée de doute par un opérateur, envoi d'un agent, police ou pompiers, engagement de 12 mois seulement."
+    },
+    {
+     "brand": "Verisure",
+     "model": "Télésurveillance résidentielle (centrale, détecteur à images, lecteur de badges)",
+     "price": "35-50 €/mois",
+     "market": "france",
+     "why": "Leader du marché, télésurveillance certifiée APSAD P3, mais 199 à 399 € HT d'installation et 36 mois d'engagement."
+    }
+   ]
+  },
+  {
+   "item": "equipement_combat",
+   "tier": "rustique",
+   "criteria": "Un protège-dents thermoformable d'une marque spécialisée, qui tient sans qu'on serre les dents et laisse respirer (ou moulé chez le dentiste), et des bandes semi-élastiques de 4,5 m à scratch, deux paires pour en laver une.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "OPRO",
+     "model": "Gold Self-Fit (adulte)",
+     "price": "20-35 €",
+     "market": "france",
+     "why": "Protège-dents britannique de niveau compétition, double couche, traité antimicrobien, vendu en grande surface de sport."
+    },
+    {
+     "brand": "Fairtex",
+     "model": "Bandes HW2 4,5 m",
+     "price": "25-30 €",
+     "market": "europe",
+     "why": "Bandes semi-élastiques de la marque thaïlandaise des salles de boxe thaï, à la longueur qui va avec des gants de 14 à 16 oz."
+    }
+   ]
+  },
+  {
+   "item": "equipement_combat",
+   "tier": "commun",
+   "criteria": "Des gants d'entraînement de 16 oz (14 oz pour un gabarit léger) en cuir véritable, mousse en couches qui ne s'écrase pas, fermeture à scratch pour s'équiper seul, d'une marque de club ; les gants en synthétique à 30 € se tassent en quelques mois.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Fairtex",
+     "model": "BGV1 Universal 16 oz",
+     "price": "130-145 €",
+     "market": "france",
+     "why": "Le gant de référence des salles de boxe thaï et de boxe anglaise, en cuir, qui dure des années d'entraînement."
+    },
+    {
+     "brand": "Cleto Reyes",
+     "model": "Gants d'entraînement à scratch 16 oz",
+     "price": "220-270 €",
+     "market": "europe",
+     "why": "Gants mexicains en cuir de chèvre cousus main, la référence historique des boxeurs pros."
+    },
+    {
+     "brand": "Cleto Reyes",
+     "model": "Hook & Loop Training Gloves 16 oz",
+     "price": "260-280 $",
+     "market": "usa",
+     "why": "Même gant, très répandu dans les salles de boxe américaines."
+    }
+   ]
+  },
+  {
+   "item": "equipement_combat",
+   "tier": "confirme",
+   "criteria": "Des protège-tibias en cuir qui couvrent le cou-de-pied et tiennent par des scratchs larges sans tourner, et un casque d'entraînement qui protège les pommettes sans boucher la vue ; essayer la taille, un casque trop grand bouge à l'impact.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Twins Special",
+     "model": "SGL10 (cuir)",
+     "price": "100-140 €",
+     "market": "france",
+     "why": "Protège-tibias thaïlandais en cuir pleine fleur, tibia et cou-de-pied, le classique des clubs de boxe thaï et de kick-boxing."
+    },
+    {
+     "brand": "Fairtex",
+     "model": "Casque HG13 Diagonal Vision",
+     "price": "120-150 €",
+     "market": "europe",
+     "why": "Casque à couverture complète et barre frontale en diagonale qui dégage le champ de vision, en cuir, de la marque des salles thaïes."
+    },
+    {
+     "brand": "Fairtex",
+     "model": "SP5 Competition Shin Guards",
+     "price": "80-105 $",
+     "market": "usa",
+     "why": "Protège-tibias léger et compact de Fairtex, très répandu dans les salles américaines."
+    }
+   ]
+  },
+  {
+   "item": "equipement_combat",
+   "tier": "epique",
+   "criteria": "Un sac lourd de club, enveloppe épaisse et coutures renforcées, de préférence vendu vide pour le remplir au poids voulu (et payer moins de port), fixé à une poutre ou à une potence qui supporte le choc ; des paos en cuir pour travailler à deux.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Fairtex",
+     "model": "HB6 Banana Bag 6 ft (vendu vide)",
+     "price": "160-170 $",
+     "market": "usa",
+     "why": "Le sac long des salles de boxe thaï, 1,80 m pour frapper du poing au tibia, à remplir de chutes de tissu sur place."
+    },
+    {
+     "brand": "Metal Boxe",
+     "model": "Sac de frappe Carbon Fight cuir 120 cm",
+     "price": "600-650 €",
+     "market": "france",
+     "why": "Marque française d'équipement de club, enveloppe en cuir pour durer sous les frappes quotidiennes."
+    },
+    {
+     "brand": "Fairtex",
+     "model": "Paos KPLC2 Curved Thai Kick Pads",
+     "price": "155-170 $",
+     "market": "usa",
+     "why": "Paos courbés en cuir de vache qui encaissent coups de pied et genoux, le modèle des entraîneurs."
+    }
+   ]
+  },
+  {
+   "item": "equipement_combat",
+   "tier": "legendaire",
+   "criteria": "Un tatami en mousse de polyéthylène réticulé de 4 cm qui amortit les chutes, surface antidérapante qui ne brûle pas la peau, conforme à EN 12503 (ou homologué par la fédération internationale de judo), sur au moins 2 x 3 m pour deux personnes ; une marque de club plutôt que des dalles puzzle de jardin.",
+   "checked": "2026-12-05",
+   "refs": [
+    {
+     "brand": "Trocellen (Progame)",
+     "model": "Tatami Multisport 4 cm, dalle de 1 x 1 m",
+     "price": "40-45 € la dalle",
+     "market": "europe",
+     "why": "Fabricant italien des tatamis de compétition, réversible et réassemblable en surfaces de formes variées, chez un revendeur européen d'arts martiaux."
+    },
+    {
+     "brand": "Trocellen (Progame)",
+     "model": "TIS Training 2 x 1 m, 4 cm (judo)",
+     "price": "95-100 € la dalle",
+     "market": "europe",
+     "why": "Tatami de judo à grandes dalles de 2 m², moins de joints qui s'écartent sous les chutes."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "rustique",
+   "criteria": "Un guide publié par une autorité publique, daté, imprimé et rangé avec le kit : consignes par risque, kit de 72 heures, numéros d'urgence ; le compléter avec le document d'information de la commune (DICRIM).",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "SGDSN (gouvernement français)",
+     "model": "Tous responsables : face aux risques, agissons (novembre 2025, version pour impression)",
+     "price": "gratuit (PDF)",
+     "market": "france",
+     "why": "Le guide officiel français : kit de 72 heures, réflexes en cas d'alerte et engagement local, avec un fichier prévu pour l'impression."
+    },
+    {
+     "brand": "OFAE (Confédération suisse)",
+     "model": "Des provisions... providentielles (édition 2025)",
+     "price": "gratuit (PDF)",
+     "market": "europe",
+     "why": "Complète le guide français sur les réserves, avec une bonne semaine de provisions par foyer ; ignorer les numéros et consignes d'alerte suisses."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "commun",
+   "criteria": "Un manuel conforme aux références techniques nationales PSC de juillet 2026, avec les gestes du nourrisson et de l'enfant ; écarter les manuels PSC1. Un livre ne remplace pas la formation PSC.",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Sécurité civile (ministère de l'Intérieur)",
+     "model": "Références techniques nationales Premiers secours citoyen (juillet 2026, 50 pages)",
+     "price": "gratuit (PDF)",
+     "market": "france",
+     "why": "Seul texte trouvé à jour des gestes de 2026 pour le nourrisson et l'enfant ; écrit pour les formateurs, à imprimer et relier."
+    },
+    {
+     "brand": "Icone Graphic",
+     "model": "Premiers Secours Citoyen PSC, aide-mémoire illustré du citoyen sauveteur (Bruno Vanehuin, 2025)",
+     "price": "9,90 €",
+     "market": "france",
+     "why": "Plus lisible et illustré, mais antérieur à juillet 2026 : suivre le texte officiel pour l'enfant et le nourrisson, ou attendre la prochaine édition."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "confirme",
+   "criteria": "Un livre solide par thème, lu et essayé avant d'en avoir besoin. L'objectif se valide avec trois thèmes : secourisme (les références PSC imprimées suffisent), réparations et jardinage ; les conserves complètent le palier. Conserves de légumes, viandes et poissons : seulement à l'autoclave (au moins 116 °C) avec un barème validé, jamais à l'eau bouillante ni à l'autocuiseur de cuisine (botulisme).",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Que Choisir",
+     "model": "Guide pour tout réparer dans sa maison (2026)",
+     "price": "32 €",
+     "market": "france",
+     "why": "Réparations : le livre à acheter si on n'en prend qu'un, utile tout de suite en appartement comme en maison (électricité, plomberie, chauffage, serrurerie, toiture pas à pas)."
+    },
+    {
+     "brand": "Terre vivante",
+     "model": "Le guide Terre vivante du potager bio (Christian Boué et Jean-Paul Thorez, 2026)",
+     "price": "35 €",
+     "market": "france",
+     "why": "Jardinage : près de cent légumes, aromatiques et petits fruits, de la culture à la production de graines."
+    },
+    {
+     "brand": "Éditions du Chemin des Crêtes",
+     "model": "Guide des premiers secours en plein air et milieu isolé (Dr Baptiste Verhamme, 2e édition, 2025)",
+     "price": "29,90 €",
+     "market": "france",
+     "why": "Secourisme : par un médecin urgentiste, pour les cas où les secours tardent ; pour l'enfant, suivre les références PSC de 2026."
+    },
+    {
+     "brand": "Educagri",
+     "model": "La stérilisation : conduite d'un autoclave pour des conserves de qualité (Christophe Picard, 2020)",
+     "price": "19 €",
+     "market": "france",
+     "why": "Conserves : le manuel de l'enseignement agricole sur l'autoclave, les barèmes et les contrôles ; ce n'est pas un livre de recettes."
+    },
+    {
+     "brand": "USDA (Purdue Extension)",
+     "model": "Complete Guide to Home Canning (2015, en anglais)",
+     "price": "25 $ (PDF gratuit)",
+     "market": "usa",
+     "why": "Conserves : recettes et durées validées pour l'autoclave domestique, sans équivalent français trouvé ; à suivre à la lettre, avec les bocaux indiqués."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "epique",
+   "criteria": "Un livre par thème, d'auteurs botanistes, pharmaciens ou praticiens reconnus, avec les confusions toxiques traitées. Ne rien manger ni infuser sans identification certaine, apprise sur le terrain ; aucune plante médicinale à un jeune enfant sans avis médical.",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Delachaux et Niestlé",
+     "model": "Plantes sauvages comestibles et toxiques (François Couplan et Eva Styner, 2020)",
+     "price": "39 €",
+     "market": "france",
+     "why": "Plantes comestibles : 200 comestibles et 80 toxiques dans le même guide, avec des tableaux comparatifs contre les confusions."
+    },
+    {
+     "brand": "Belin",
+     "model": "Guide des plantes médicinales sauvages (Michel Botineau et Guillaume Eyssartier, 2e édition, 2025)",
+     "price": "19,90 €",
+     "market": "france",
+     "why": "Plantes médicinales : indications, doses et risques de confusion, par un professeur de botanique docteur en sciences pharmaceutiques."
+    },
+    {
+     "brand": "Terre vivante",
+     "model": "Petit élevage familial bio (Anne Denis, 2018)",
+     "price": "25 €",
+     "market": "france",
+     "why": "Élevage : de la poule à la vache, abris, clôtures, alimentation et soins courants, par une éleveuse ; règles sanitaires à revérifier."
+    },
+    {
+     "brand": "Dunod",
+     "model": "L'automobile pour tous : entretien et dépannage pas à pas (Bruno Collomb, 2020)",
+     "price": "25,70 €",
+     "market": "france",
+     "why": "Mécanique : 51 opérations courantes en fiches illustrées, à compléter par la revue technique de sa propre voiture."
+    }
+   ]
+  },
+  {
+   "item": "bibliotheque",
+   "tier": "legendaire",
+   "criteria": "Des fiches courtes, datées et sourcées, plastifiées en 125 microns avec un bord soudé tout autour, préparées avant la coupure de courant ; un cahier de prêt pour les livres, et des fiches de secours refaites à chaque nouvelle version officielle.",
+   "checked": "2026-12-08",
+   "refs": [
+    {
+     "brand": "Fellowes et Leitz",
+     "model": "Plastifieuse Saturn 3i A3 et 100 pochettes A4 de 125 microns",
+     "price": "160-190 €",
+     "market": "france",
+     "why": "Plastifie jusqu'au format A3, donc aussi les plans du quartier et les affiches de consignes."
+    },
+    {
+     "brand": "Sécurité civile (ministère de l'Intérieur)",
+     "model": "Références techniques nationales Gestes qui sauvent (juillet 2026, 40 pages)",
+     "price": "gratuit (PDF)",
+     "market": "france",
+     "why": "La source à jour des fiches à plastifier pour les voisins : hémorragie, étouffement, arrêt cardiaque, perte de connaissance."
+    },
+    {
+     "brand": "Marabout",
+     "model": "Le grand guide Marabout de l'autosuffisance (John Seymour, 2024)",
+     "price": "35 €",
+     "market": "france",
+     "why": "Le classique à faire circuler : potager, élevage, bois, fromage ; ne pas s'en servir pour les durées de stérilisation des conserves."
+    }
+   ]
   }
  ],
  "talent_ranks": [
@@ -19014,6 +19684,24 @@
    ]
   },
   {
+   "id": "combattant",
+   "name": "Sports de combat",
+   "icon": "🥊",
+   "description": "Savoir frapper, saisir et se relever pour s'ouvrir la fuite quand l'évitement a échoué. Ça s'apprend en club, avec un entraîneur, des protections et un partenaire.",
+   "branches": [
+    "Pieds-poings",
+    "Corps à corps et sol",
+    "Self-défense réaliste"
+   ],
+   "titles": [
+    "Débutant",
+    "Pratiquant",
+    "Combattant",
+    "Aguerri",
+    "Roc"
+   ]
+  },
+  {
    "id": "rassembleur",
    "name": "Rassembleur",
    "icon": "🤝",
@@ -19073,11 +19761,12 @@
    "id": "proteger",
    "name": "Protéger",
    "icon": "⛑️",
-   "description": "Garder les gens en vie : les gestes qui sauvent, le corps qui tient l'effort, se mettre à l'abri du danger.",
+   "description": "Garder les gens en vie : les gestes qui sauvent, le corps qui tient l'effort, se mettre à l'abri du danger et s'en défendre.",
    "specialties": [
     "soin",
     "physique",
-    "protecteur"
+    "protecteur",
+    "combattant"
    ]
   },
   {
@@ -21237,6 +21926,336 @@
    "scope": "personne",
    "critical": false,
    "refresh_days": 365,
+   "retired": false
+  },
+  {
+   "id": "combattant.garde",
+   "specialty": "combattant",
+   "name": "Garde et distance",
+   "icon": "🧍",
+   "row": 1,
+   "col": 1,
+   "description": "Tout part de la garde : protégé, en équilibre, à la bonne distance.",
+   "criteria": "Garde haute (mains au visage, coudes serrés, menton rentré), pieds décalés à largeur d'épaules, avancer, reculer et tourner sans croiser les pieds ni perdre l'équilibre ; tenir la distance hors de portée de l'autre. Appris en club.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [],
+   "proves": [],
+   "objectives": [],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.directs",
+   "specialty": "combattant",
+   "name": "Jab et direct",
+   "icon": "👊",
+   "row": 2,
+   "col": 1,
+   "description": "Les deux coups les plus rapides et les plus sûrs, ceux de la boxe anglaise.",
+   "criteria": "Jab du bras avant et direct du bras arrière, poing fermé, poignet aligné, frappe avec les deux premières phalanges, hanche et épaule qui tournent, main qui revient à la garde ; enchaînement jab-direct-recul propre sur pattes d'ours ou sac, en séances de boxe anglaise, kick-boxing ou boxe française.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.garde"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.sport_frappe"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.enchainements",
+   "specialty": "combattant",
+   "name": "Crochets, uppercuts, esquives",
+   "icon": "🔄",
+   "row": 3,
+   "col": 1,
+   "description": "Frapper à courte distance et ne pas rester dans l'axe.",
+   "criteria": "Crochets et uppercuts des deux bras, enchaînements de trois ou quatre coups, esquive rotative, retrait du buste et parade, toujours en revenant en garde ; travaillés en assauts légers avec un partenaire, gants et protège-dents.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.directs"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.sport_frappe"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.genoux_coudes",
+   "specialty": "combattant",
+   "name": "Pieds, genoux et coudes",
+   "icon": "🦵",
+   "row": 4,
+   "col": 1,
+   "description": "Au corps à corps, les armes naturelles les plus fortes sont les genoux et les coudes (muay thaï).",
+   "criteria": "Coup de pied bas à la cuisse et coup de pied de face pour repousser, frappes de genou et de coude courtes en clinch, sans perdre l'équilibre ; appris en kick-boxing, muay thaï ou boxe française, travaillés au sac et aux paos.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.enchainements"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.sport_frappe"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": 365,
+   "retired": false
+  },
+  {
+   "id": "combattant.chutes",
+   "specialty": "combattant",
+   "name": "Chuter sans se blesser",
+   "icon": "🤸",
+   "row": 1,
+   "col": 2,
+   "description": "On finit souvent par terre : savoir tomber évite la tête qui cogne.",
+   "criteria": "Chutes arrière, latérale et avant (brise-chute) maîtrisées sur tapis, tête protégée, et se relever aussitôt ; appris en judo, lutte, jiu-jitsu ou aïkido.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [],
+   "proves": [],
+   "objectives": [],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.saisies",
+   "specialty": "combattant",
+   "name": "Saisies et dégagements",
+   "icon": "✋",
+   "row": 2,
+   "col": 2,
+   "description": "Casser une prise avant qu'elle ne devienne un contrôle.",
+   "criteria": "Se dégager d'une saisie de poignet, de col ou de vêtement, entrer en clinch, contrôler la tête et les bras de l'autre, le repousser pour reprendre la distance ; travaillés avec un partenaire qui résiste.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.chutes"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.sport_prehension"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.projection",
+   "specialty": "combattant",
+   "name": "Projeter et rester debout",
+   "icon": "🌀",
+   "row": 3,
+   "col": 2,
+   "description": "Rester debout est la priorité : au sol, on ne fuit plus.",
+   "criteria": "Défendre une amenée au sol (sprawl, hanches en arrière, appuis), et réussir une projection de base (fauchage extérieur, saisie aux jambes) en restant debout soi-même ; en judo, lutte, sambo ou jiu-jitsu.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.saisies"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.sport_prehension"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.sol",
+   "specialty": "combattant",
+   "name": "Se défendre au sol et se relever",
+   "icon": "🧗",
+   "row": 4,
+   "col": 2,
+   "description": "Au sol, l'objectif n'est pas de gagner mais de se relever.",
+   "criteria": "Garde au sol (pieds entre soi et l'autre), pont et crevette pour sortir de dessous, se protéger la tête, puis se relever en garde sans tourner le dos (relevé technique) ; pratiqués en jiu-jitsu brésilien, judo, lutte ou grappling, en randori.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.projection"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.sport_prehension"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": 365,
+   "retired": false
+  },
+  {
+   "id": "combattant.posture",
+   "specialty": "combattant",
+   "name": "Mains ouvertes et voix",
+   "icon": "🗣️",
+   "row": 1,
+   "col": 3,
+   "description": "Avant le premier coup : une barrière, une voix, une distance.",
+   "criteria": "Posture de barrière (mains ouvertes à hauteur du visage, comme pour calmer, prêtes à protéger ou frapper), voix forte qui fixe la limite (« Recule ! ») et attire les témoins, épaules de biais, une issue repérée.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [],
+   "proves": [],
+   "objectives": [],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.frapper_fuir",
+   "specialty": "combattant",
+   "name": "Frapper pour fuir",
+   "icon": "⚡",
+   "row": 2,
+   "col": 3,
+   "description": "Quand l'attaque est là, frapper vite et fort pour créer l'ouverture, puis partir.",
+   "criteria": "Frappes simples qui marchent sous le stress, apprises en krav maga ou en self-défense : paume au visage, coup de genou ou de pied aux parties génitales, coup de pied au genou, frappe aux yeux, au nez ou à la gorge ; frapper en rafale tant que la menace dure, puis fuir et alerter, sans rester au contact. Travaillé au bouclier de frappe avec un instructeur.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.posture"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.initiation",
+    "defense.pratique"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.etranglements",
+   "specialty": "combattant",
+   "name": "Étranglements et plaquages",
+   "icon": "🧱",
+   "row": 3,
+   "col": 3,
+   "description": "Les attaques qui tuent le plus vite : l'air coupé, la tête contre un mur.",
+   "criteria": "Se dégager d'un étranglement de face, de dos et contre un mur, d'une saisie de cheveux, d'une ceinture par l'arrière, en protégeant d'abord la respiration puis en contre-attaquant pour se libérer ; travaillé avec un partenaire, à vitesse croissante.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.frapper_fuir"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.initiation",
+    "defense.pratique"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
+   "retired": false
+  },
+  {
+   "id": "combattant.arme_blanche",
+   "specialty": "combattant",
+   "name": "Face à une arme",
+   "icon": "🔪",
+   "row": 4,
+   "col": 3,
+   "description": "Face à un couteau, on fuit, on met un obstacle, et on ne contrôle le bras armé qu'en dernier recours.",
+   "criteria": "Reconnaître une arme cachée (main invisible, geste vers la ceinture), fuir ou mettre un obstacle (chaise, sac, table, veste enroulée sur l'avant-bras), et seulement si on est coincé : contrôler le bras armé à deux mains et frapper pour se libérer. Appris avec un couteau d'entraînement factice et un instructeur.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.etranglements"
+   ],
+   "proves": [],
+   "objectives": [
+    "defense.pratique"
+   ],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": 365,
+   "retired": false
+  },
+  {
+   "id": "combattant.maitre",
+   "specialty": "combattant",
+   "name": "Combat sous stress",
+   "icon": "🥇",
+   "row": 5,
+   "col": 2,
+   "description": "Ce qu'on n'a jamais fait fatigué, essoufflé et bousculé ne sortira pas le jour venu.",
+   "criteria": "Sparring régulier à intensité contrôlée (gants, protège-dents, coquille, entraîneur présent) : tenir trois reprises de trois minutes, encaisser sans fermer les yeux, garder la garde et enchaîner quand on est fatigué, se relever après une chute ; une compétition, un passage de grade ou un stage de mise en situation sous stress suivi.",
+   "contexts": [
+    "appartement",
+    "periurbain",
+    "rural"
+   ],
+   "requires": [
+    "combattant.genoux_coudes",
+    "combattant.sol",
+    "combattant.arme_blanche"
+   ],
+   "proves": [
+    "defense.sparring"
+   ],
+   "objectives": [],
+   "scope": "personne",
+   "critical": false,
+   "refresh_days": null,
    "retired": false
   },
   {

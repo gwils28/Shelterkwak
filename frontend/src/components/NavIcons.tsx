@@ -2,11 +2,13 @@
 
 const common = { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-export function IconMonument() {
+/** La tour d'échecs du foyer : couronne crénelée, fût, socle. */
+export function IconTower() {
   return (
     <svg {...common} aria-hidden>
-      <path d="M3 21h18M5 18h14M6 8h12M5 5.5 12 3l7 2.5" />
-      <path d="M8 8v10M12 8v10M16 8v10" />
+      <path d="M6.5 3.5v3.5h11V3.5M10 3.5V5.5M14 3.5V5.5M6.5 3.5h3.5M14 3.5h3.5" />
+      <path d="M8 7l.8 2h6.4l.8-2M8.8 9 8 17.5h8L15.2 9" />
+      <path d="M6.5 17.5h11L18.5 20.5h-13Z" />
     </svg>
   );
 }

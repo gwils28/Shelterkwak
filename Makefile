@@ -32,7 +32,7 @@ check-fast:         ## Lint et tests backend
 check: check-fast   ## Tout : backend, typecheck, tests et build du front
 	cd frontend && npm run typecheck && npm test && npm run build
 
-e2e: build          ## Scénario téléphone + PC hors ligne (Playwright requis, serveur lancé avec `make run`)
+e2e: build          ## Scénario téléphone + PC hors ligne, sur un serveur et une base jetables (Playwright requis)
 	node frontend/e2e/offline-sync.cjs
 
 format:

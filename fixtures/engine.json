@@ -509,7 +509,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -529,7 +529,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -1882,6 +1882,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -2129,6 +2141,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -2841,7 +2859,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -2861,7 +2879,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -4214,6 +4232,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -4466,6 +4496,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sparring": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "defense.transmission": {
       "status": "todo",
       "progress": 0.0,
@@ -4627,7 +4663,7 @@
      {
       "kind": "revalidate",
       "title": "Trousse de premiers secours complète et à jour",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-31)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-31)",
       "objective_id": "sante.trousse",
       "stock_id": null,
       "axis": "sante",
@@ -5403,7 +5439,7 @@
       "state": "future",
       "required_total": 16,
       "required_done": 0,
-      "optional_total": 7,
+      "optional_total": 9,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -5423,7 +5459,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -6776,6 +6812,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -7023,6 +7071,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -7818,7 +7872,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -7838,7 +7892,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -9191,6 +9245,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -9438,6 +9504,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -10256,7 +10328,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -10276,7 +10348,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -11629,6 +11701,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -11881,6 +11965,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sparring": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "defense.transmission": {
       "status": "todo",
       "progress": 0.0,
@@ -12048,7 +12138,7 @@
      {
       "kind": "revalidate",
       "title": "Croquettes du chien pour 2 semaines",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2026-12-15)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2026-12-15)",
       "objective_id": "perso.chien",
       "stock_id": null,
       "axis": "alimentation",
@@ -12642,7 +12732,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -12662,7 +12752,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -14015,6 +14105,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -14262,6 +14364,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -16402,6 +16510,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -16654,6 +16774,12 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sparring": {
+      "status": "na",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "defense.transmission": {
       "status": "todo",
       "progress": 0.0,
@@ -16815,7 +16941,7 @@
      {
       "kind": "revalidate",
       "title": "Trousse de premiers secours complète et à jour",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "sante.trousse",
       "stock_id": null,
       "axis": "sante",
@@ -16824,7 +16950,7 @@
      {
       "kind": "revalidate",
       "title": "Fiche médicale par membre (groupe sanguin, allergies, traitements, contacts)",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "sante.fiches",
       "stock_id": null,
       "axis": "sante",
@@ -16833,7 +16959,7 @@
      {
       "kind": "revalidate",
       "title": "Savoir couper le gaz et l'électricité (vanne, tableau électrique)",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "abri.coupures",
       "stock_id": null,
       "axis": "abri",
@@ -16842,7 +16968,7 @@
      {
       "kind": "revalidate",
       "title": "Contacts essentiels notés sur papier",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "communication.contacts_papier",
       "stock_id": null,
       "axis": "communication",
@@ -16851,7 +16977,7 @@
      {
       "kind": "revalidate",
       "title": "Assurances vérifiées (habitation, catastrophes naturelles, responsabilité)",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "finances.assurances",
       "stock_id": null,
       "axis": "finances",
@@ -16860,7 +16986,7 @@
      {
       "kind": "revalidate",
       "title": "Au moins un adulte connaît une technique simple de gestion du stress (respiration 4 s / 6 s, cohérence cardiaque) et l'a montrée au foyer",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "moral.stress",
       "stock_id": null,
       "axis": "moral",
@@ -16869,7 +16995,7 @@
      {
       "kind": "revalidate",
       "title": "Détecteurs de fumée (et de CO si combustion) installés et testés",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "abri.detecteurs",
       "stock_id": null,
       "axis": "abri",
@@ -16878,7 +17004,7 @@
      {
       "kind": "revalidate",
       "title": "Extincteur et couverture anti-feu",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "abri.extincteur",
       "stock_id": null,
       "axis": "abri",
@@ -16887,7 +17013,7 @@
      {
       "kind": "revalidate",
       "title": "Plan familial d'urgence écrit (qui fait quoi, points de rendez-vous)",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "securite.plan_familial",
       "stock_id": null,
       "axis": "securite",
@@ -16896,7 +17022,7 @@
      {
       "kind": "revalidate",
       "title": "Radio à piles ou à dynamo (FM), testée, avec piles de rechange",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "communication.radio",
       "stock_id": null,
       "axis": "communication",
@@ -16905,7 +17031,7 @@
      {
       "kind": "revalidate",
       "title": "Allumer et entretenir un feu en sécurité",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "competences.feu",
       "stock_id": null,
       "axis": "competences",
@@ -16914,7 +17040,7 @@
      {
       "kind": "revalidate",
       "title": "Espèces en petites coupures - au moins 150 € par adulte",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "finances.especes",
       "stock_id": null,
       "axis": "finances",
@@ -16923,7 +17049,7 @@
      {
       "kind": "revalidate",
       "title": "Lieu d'accueil convenu hors de la zone (famille, amis)",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-02)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-02)",
       "objective_id": "mobilite.accueil",
       "stock_id": null,
       "axis": "mobilite",
@@ -16932,7 +17058,7 @@
      {
       "kind": "revalidate",
       "title": "Capacité physique entretenue selon l'avis du médecin (activité régulière, kiné), aide prévue pour les longs déplacements",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-06)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-06)",
       "objective_id": "sante.condition_adaptee",
       "stock_id": null,
       "axis": "sante",
@@ -16941,7 +17067,7 @@
      {
       "kind": "revalidate",
       "title": "Chauffage et cuisson au bois, deux hivers de bois d'avance rentrés avant novembre (un sec, un en séchage)",
-      "detail": "En sursis : à refaire pour que le tambour ne tombe pas. (le tambour tombe le 2027-12-01)",
+      "detail": "En sursis : à refaire pour que l'assise ne tombe pas. (l'assise tombe le 2027-12-01)",
       "objective_id": "energie.bois",
       "stock_id": null,
       "axis": "energie",
@@ -17667,7 +17793,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -17687,7 +17813,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -19040,6 +19166,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -19287,6 +19425,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -20238,7 +20382,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -20258,7 +20402,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -21611,6 +21755,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -21858,6 +22014,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -22637,7 +22799,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -22657,7 +22819,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -24010,6 +24172,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -24257,6 +24431,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -24775,7 +24955,7 @@
       "state": "future",
       "required_total": 14,
       "required_done": 0,
-      "optional_total": 6,
+      "optional_total": 8,
       "optional_done": 1,
       "cracked": false,
       "progress": 0.0
@@ -24795,7 +24975,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 2,
+      "optional_total": 3,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -26148,6 +26328,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -26395,6 +26587,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,
@@ -27345,7 +27543,7 @@
       "state": "future",
       "required_total": 17,
       "required_done": 1,
-      "optional_total": 7,
+      "optional_total": 9,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.058823529411764705
@@ -27365,7 +27563,7 @@
       "state": "future",
       "required_total": 15,
       "required_done": 0,
-      "optional_total": 3,
+      "optional_total": 4,
       "optional_done": 0,
       "cracked": false,
       "progress": 0.0
@@ -28718,6 +28916,18 @@
       "validated_at": null,
       "expires_on": null
      },
+     "defense.sport_frappe": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sport_prehension": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
      "cyber.chiffrement": {
       "status": "todo",
       "progress": 0.0,
@@ -28965,6 +29175,12 @@
       "expires_on": null
      },
      "moral.soutien_reseau": {
+      "status": "todo",
+      "progress": 0.0,
+      "validated_at": null,
+      "expires_on": null
+     },
+     "defense.sparring": {
       "status": "todo",
       "progress": 0.0,
       "validated_at": null,

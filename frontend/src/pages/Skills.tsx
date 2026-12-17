@@ -37,7 +37,7 @@ function rememberedSpecialty(): string | null {
 }
 
 /**
- * Onglet Compétences : trois domaines, chacun avec ses trois spécialités ; une spécialité choisie à la fois,
+ * Onglet Compétences : trois domaines, chacun avec trois ou quatre spécialités ; une spécialité choisie à la fois,
  * son arbre de talents et la fiche d'un talent. Le domaine se déduit de la spécialité (`?spe=`).
  */
 export function SkillsPage() {

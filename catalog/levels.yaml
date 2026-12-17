@@ -1,4 +1,4 @@
-# Les 9 tambours de la colonne, du socle au chapiteau.
+# Les 9 paliers de la tour, du socle à la couronne.
 # Le niveau N n'est atteint que si tous les objectifs requis applicables
 # des niveaux 1..N sont validés (paliers bloquants). Le niveau 0 est le socle nu :
 # il n'a pas d'objectifs, c'est l'état d'un foyer qui n'a encore rien validé.

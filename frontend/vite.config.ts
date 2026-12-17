@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: "Shelterkwak",
         short_name: "Shelterkwak",
-        description: "La colonne de résilience de ton foyer : préparation, stocks et autonomie, même hors ligne.",
+        description: "La tour de résilience de ton foyer : préparation, stocks et autonomie, même hors ligne.",
         lang: "fr",
         start_url: base,
         scope: base,

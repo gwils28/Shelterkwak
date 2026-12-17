@@ -47,6 +47,7 @@ export function InventoryPage() {
 
 function InventoryCards() {
   const { catalog, dashboard, state, objectives, today, tags } = useFoyer();
+  const showDefense = !!dashboard?.household.show_defense_gear;
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
@@ -61,10 +62,12 @@ function InventoryCards() {
   );
   if (!dashboard) return null;
 
+  // Cartes du foyer, plus celles du groupe Défense si le foyer a choisi de les voir (onglet Foyer) : elles ne comptent pas dans l'avancement.
+  const shown = cards.filter((c) => c.relevant || (showDefense && c.item.group === "defense"));
   const relevant = cards.filter((c) => c.relevant);
-  const hidden = cards.length - relevant.length;
+  const hidden = cards.length - shown.length;
   const q = normalize(query.trim());
-  const visible = (showAll ? cards : relevant).filter(
+  const visible = (showAll ? cards : shown).filter(
     (c) =>
       (filter === "all" || (filter === "owned") === c.owned) &&
       (!q || normalize(`${c.item.name} ${c.item.description}`).includes(q)),
@@ -107,7 +110,7 @@ function InventoryCards() {
       {catalog.item_groups.map((g) => {
         const groupCards = visible.filter((c) => c.item.group === g.id);
         if (!groupCards.length) return null;
-        const all = (showAll ? cards : relevant).filter((c) => c.item.group === g.id);
+        const all = (showAll ? cards : shown).filter((c) => c.item.group === g.id);
         return (
           <section key={g.id} id={`groupe-${g.id}`} className="inv-group" aria-labelledby={`titre-${g.id}`}>
             <h2 id={`titre-${g.id}`}>

@@ -32,7 +32,7 @@ tailscale serve --bg 8000
 2. Ouvrir l'adresse du PC dans **Chrome**.
 3. Menu ⋮ → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
 
-L'icône de la colonne apparaît sur l'écran d'accueil. L'app demande à Android de conserver
+L'icône de l'app apparaît sur l'écran d'accueil. L'app demande à Android de conserver
 ses données (stockage persistant).
 
 ## Au quotidien

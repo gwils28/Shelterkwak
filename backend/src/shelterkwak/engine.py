@@ -13,7 +13,7 @@ from typing import Literal
 from .catalog import MAX_LEVEL, Catalog, Objective
 
 EXPIRY_WARNING_DAYS = 30
-GRACE_DAYS = 30  # une validation expirée fissure le tambour pendant ce délai avant de le faire tomber
+GRACE_DAYS = 30  # une validation expirée fissure l'assise pendant ce délai avant de la faire tomber
 
 Status = Literal["na", "todo", "done", "expiring", "grace", "expired"]
 DONE_STATUSES: frozenset[str] = frozenset({"done", "expiring", "grace"})
@@ -317,7 +317,7 @@ def build_checklist(
     objs = sorted(catalog.objectives, key=order)
 
     for wanted, detail in (
-        ("grace", "En sursis : à refaire pour que le tambour ne tombe pas."),
+        ("grace", "En sursis : à refaire pour que l'assise ne tombe pas."),
         ("expired", "Validation expirée : à refaire pour retrouver ton niveau."),
         ("expiring", "Expire bientôt : pense à revalider."),
     ):
@@ -326,7 +326,7 @@ def build_checklist(
             if st.status == wanted and o.kind != "stock":
                 when = ""
                 if st.expires_on and wanted == "grace":
-                    when = f" (le tambour tombe le {(st.expires_on + timedelta(days=GRACE_DAYS)).isoformat()})"
+                    when = f" (l'assise tombe le {(st.expires_on + timedelta(days=GRACE_DAYS)).isoformat()})"
                 elif st.expires_on:
                     when = f" (échéance {st.expires_on.isoformat()})"
                 items.append(ChecklistItem("revalidate", o.title, detail + when, o.id, None, o.axis, o.level))

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { romanNumeral } from "../components/Column";
+import { romanNumeral } from "../lib/tower";
 import { type CustomObjective, type Kind, levelOf, MAX_LEVEL } from "../engine/types";
 import { formatDate, formatPeriod, MONTHS, STATUS_LABEL } from "../lib/format";
 import type { Axis, Objective, Status } from "../model";

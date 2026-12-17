@@ -1,18 +1,17 @@
-import { type CSSProperties, useMemo } from "react";
+import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AutonomyCards } from "../components/AutonomyCards";
 import { AxisLevels } from "../components/AxisLevels";
 import { Checklist } from "../components/Checklist";
-import { Column, romanNumeral } from "../components/Column";
 import { LevelInfo } from "../components/LevelInfo";
+import { Tower } from "../components/Tower";
 import { CATALOG } from "../engine/catalog";
 import { history } from "../engine/replay";
 import { levelOf, MAX_LEVEL } from "../engine/types";
-import { MONUMENTS, monumentOf, SCENE } from "../lib/monument";
-import { animationsEnabled } from "../lib/prefs";
+import { romanNumeral, towerColorOf } from "../lib/tower";
 import { useFoyer } from "../store/hooks";
 
-/** Accueil : le monument en grand dans sa scène, puis ce qu'il y a à faire maintenant. */
+/** Accueil : la tour du foyer en grand, puis ce qu'il y a à faire maintenant. */
 export function DashboardPage() {
   const { dashboard: data, catalog, objectives, ops, today } = useFoyer();
   const navigate = useNavigate();
@@ -25,7 +24,6 @@ export function DashboardPage() {
   const inGrace = data.counts.grace ?? 0;
 
   const h = data.household;
-  const monument = monumentOf(h.monument);
   const current = data.tiers.find((t) => t.state === "current");
   const goal = h.goal_level;
   const alerts = (data.counts.expired ?? 0) + data.checklist.filter((i) => i.kind === "stock_expired").length;
@@ -34,11 +32,7 @@ export function DashboardPage() {
 
   return (
     <div className="home">
-      <section
-        className={`hero scene-${monument}`}
-        style={{ "--scene": SCENE[monument] } as CSSProperties}
-        aria-label={MONUMENTS.find((m) => m.id === monument)?.name}
-      >
+      <section className="hero" aria-label="La tour du foyer">
         <header className="hero-head">
           <div className="level-badge">{romanNumeral(data.level)}</div>
           <div className="hero-title">
@@ -61,15 +55,14 @@ export function DashboardPage() {
             )}
           </div>
         </header>
-        <Column
+        <Tower
           tiers={data.tiers}
           level={data.level}
           goalLevel={goal}
-          monument={monument}
-          animated={animationsEnabled()}
+          color={towerColorOf(h.tower_color)}
           onSelect={(n) => navigate(`/objectifs?niveau=${n}`)}
         />
-        <p className="hint">Touche un palier pour voir ses objectifs · ◎ palier visé</p>
+        <p className="hint">Touche une assise pour voir ses objectifs{goal ? " · ○ palier visé" : ""}</p>
       </section>
 
       <div className="home-side">
